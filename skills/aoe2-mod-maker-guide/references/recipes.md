@@ -182,7 +182,7 @@ Start from one of the game's own scripts (resources/_common/drs/gamedata_x2/Arab
 
 ### 4.7 Panels, icons, menus, loading picture [game]
 
-Pictures on buttons and panels need the second, small interface mod, see part 9 of facts.md. The loading picture does not: it lies in the data mod, resources/_common/wpfg/resources/loading_slash.png.
+Pictures on buttons and panels need the second, small interface mod, see part 9 of facts.md. It makes multiplayer matches hang, so a mod for several people has to do without. The loading picture does not need it: it lies in the data mod, resources/_common/wpfg/resources/loading_slash.png.
 
 ## 5. Replays [game]
 
