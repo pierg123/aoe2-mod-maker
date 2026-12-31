@@ -71,7 +71,7 @@ Contents: 1 what ends or freezes a match, 2 units, 3 script language, 4 text and
 - Effects and names above heads must not hide units in a crowd: small badges, one for each group.
 - Every text about an item, a power or an upgrade says who will get it. Players asked exactly that.
 - [game] The timers of the game did not show on the PC where they were tried: neither xsDisplayTimer in eight variants nor the trigger effect Display Timer, with and without an objective on the screen. Three interface mods were switched on, which was not ruled out as the cause. Show a countdown as a variable in an objective on the screen instead.
-- [game] **Free text that stays on the screen: the score box.** xsSetPlayerName(player, text) changes a row at any time, 105 letters fit, the box grows to the left. Silent seats (no AI, locked personality, neutral, a hidden Town Center and Siege Workshop) give rows of their own. Behind the text the score stays visible. Pointing at a row shows nothing.
+- [game] **Free text that stays on the screen: the score box.** xsSetPlayerName(player, text) changes a row at any time, 105 letters fit, the box grows to the left. Silent seats (no AI, locked personality, neutral, a hidden Town Center and Siege Workshop) give rows of their own. Behind the text the score stays visible. Rows with the same score stand with the highest player number on top. Pointing at a row shows nothing.
 - [files] Icons to point at exist only as buttons of a selected building. The queue at the top of the screen has one fixed text for everything in it.
 - [files] xsUnsyncGetPlayerSelectedUnitIds tells what is selected, so selecting a unit can bring up a text about it. For the screen only.
 
@@ -94,7 +94,11 @@ Working code: btnReady(), btn(), echo() and clicks() in starter/mod/engine.xs. T
 ## 6. Several people
 
 - [open] Whether the highFrequency rule runs in step on every PC is not known. With several people it may only read, write its own variables and call xsSendNetData; everything that changes the game happens when the message arrives. Let the simulator check this.
-- [game] The network call worked once with one person. Nobody has played these maps on several PCs yet.
+- [game] **The multiplayer side can be tested alone:** a private lobby with one person and AI in all other seats starts a real multiplayer match, online or with Host Game, Server, "Use Local Lan Server" (the last entry in the list). Buttons that train units, xsSendNetData, a selected hero, rows in the score box, countdowns in an objective and a whole run of an hour worked there.
+- [game] **A multiplayer match that hangs on the loading screen:** look at the interface mods first, see portraits, icons and panels in part 9. It is not the map.
+- [game] The lobby fills the computer seats of a scenario by itself. When the nations are locked, the match does not start while a seat for a person is open or closed, or while two seats carry the same number: "Please select a player index for yourself as there are unclaimed slots with locked civilizations". Every number has to be there exactly once, so put AI into every free seat. Tell players so in the description.
+- [game] People get the numbers in the order they join. A click on the number in front of a name changes it, also for an AI: that is how somebody takes another place, such as the attacker's.
+- [open] Nobody has played these maps on several PCs yet.
 - [files] A player's number in the scenario and his place in the lobby need not be the same. Translate it once at the start (xsGetWorldPlayerId) and check it against the units that stand on the map.
 - Functions with Unsync in their name answer differently on every PC. Use the answer for nothing but the screen, or send it on with xsSendNetData.
 
@@ -116,6 +120,8 @@ Working code: btnReady(), btn(), echo() and clicks() in starter/mod/engine.xs. T
 - [game] In one map the real defenders died two to three times as fast as in the simulator, for a reason not yet known. [open] One thing to check: the map starts in the Imperial Age. The script sets health, attack, armor and speed itself, but not range, accuracy and rate of fire, which Fletching, Bodkin Arrow, Ballistics and Thumb Ring have already raised by then (see part 2). So compare a real match first (sim/readlog.py), correct the simulator, and only then change the balance.
 - A hidden test mode that plays by itself, switched on by one trigger, gives real matches without anybody clicking. Leave test maps out before publishing.
 - [game] The game's own computer player does not understand an economy where units are bought at once: at Standard it bought no army in 7 minutes, it only aged up and took the center with its starting units. Script the opponent instead.
+- [game] Powers and items that answer to a death add up over everybody who stands near: six heroes with "enemies that die near this hero often rise for you" made about 200 fighters out of one wave of 100. Let every fallen unit rise once at most, and let only the strongest of several auras count.
+- [files] Is it as hard for a team as for one player? Give every simulated run a random factor on the size of the waves and fit at which factor half the runs are won, once alone and once for each size of team. Then set the extra waves for a team so that both figures agree, for every level by itself. 100 to 160 runs give 3 to 5 percent. A wave that only grows with the sum of the armies is too easy for a team.
 
 ## 9. Data mods
 
@@ -166,6 +172,7 @@ Working code: btnReady(), btn(), echo() and clicks() in starter/mod/engine.xs. T
 
 **Portraits, icons and panels (widgetui)**
 
+- [game] **An interface mod with a widgetui/materials.json of its own makes every multiplayer match hang on the loading screen,** on any map, online and in a LAN, if it was on when the game started. Found on 31 December 2026 with single matches: a mod with nothing but this one file was enough, without it the same matches began within 25 seconds. Switching it off helps only after a restart of the game. So such a mod is for playing alone. Say so in its description and on the page of the mod it belongs to. [open] Whether the file can be made in a way that does not do this.
 - [game] The game reads widgetui/materials.json once, when it starts, and only from an interface mod that is switched on. The data mod's own materials.json is ignored, its icons.json is read. So pictures of your own need a second, small mod that only names them; the picture files may lie in the data mod.
 - [game] New names work only in materials.json, not in morematerials.json. Take single files ("Type": "Texture"). A sheet works too if it has a name of its own, an entry in AtlasTextures, and its three sizes as .dds in the interface mod: widgetui/textures/atlas/UHD, HD and SD, the last one half as large.
 - [game] Two places draw only what was loaded when the game started, so their pictures have to lie in the interface mod itself: the panel with the scores, for which single files marked "Cached": "precached" are enough, and the drop-down list of the technology tree, which needs a sheet.

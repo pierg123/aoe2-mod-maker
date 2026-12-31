@@ -24,7 +24,7 @@ Raise VERSION in change.py for every new build. build.py lists every value that 
 | file | what it holds |
 |---|---|
 | change.py | everything this mod changes |
-| build.py | applies it, reads the result back, packs it. Writes out/{NAME}/ and, with icons of its own, out/{NAME} Interface/. Both have to be installed and switched on |
+| build.py | applies it, reads the result back, packs it. Writes out/{NAME}/ and, with icons of its own, out/{NAME} Interface/. Both have to be installed and switched on. **With the Interface mod on, every multiplayer match hangs on the loading screen** (part 9 of facts.md): it is for playing alone |
 | sprites.py | puts pictures into the mod: units, workers, buildings, shots, ground, icons |
 | abilities.py | abilities without a script, copied from units of the game |
 | units.py | a table of all units with numbers, health and prices |

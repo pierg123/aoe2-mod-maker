@@ -182,7 +182,7 @@ Start from one of the game's own scripts (resources/_common/drs/gamedata_x2/Arab
 
 ### 4.7 Panels, icons, menus, loading picture [game]
 
-Pictures on buttons and panels need the second, small interface mod, see part 9 of facts.md. sprites.py does it for the icons of units. The loading picture does not: it lies in the data mod, see part 9 of art.md.
+Pictures on buttons and panels need the second, small interface mod, see part 9 of facts.md. It makes multiplayer matches hang, so a mod for several people has to do without. sprites.py does it for the icons of units. The loading picture does not: it lies in the data mod, see part 9 of art.md.
 
 ## 5. Replays [game]
 

@@ -132,7 +132,7 @@ if LISTS:  # the game reads names of pictures only from an interface mod that is
         dict(
             Author=AUTHOR,
             CacheStatus=0,
-            Description=f'The icons of {NAME} {VERSION}. Has to be switched on together with it. {NOTICE}',
+            Description=f'The icons of {NAME} {VERSION}. Has to be switched on together with it. For playing alone: switch it off and restart the game before a multiplayer match, or the match hangs while loading. {NOTICE}',
             Title=NAME + ' Interface',
         ),
         open(u + '/info.json', 'w', encoding='utf-8'),

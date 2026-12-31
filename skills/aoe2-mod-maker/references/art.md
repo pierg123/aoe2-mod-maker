@@ -192,6 +192,7 @@ A shot can even wear a picture of your own that has no direction, such as an orb
 | a building can only be clicked at its foot, or the game crashes under the mouse | the layer for clicks is missing or damaged. make.py writes it |
 | an effect cannot be clicked through | it was written as a building. Effects have an empty layer for clicks |
 | magenta or white button | materials.json is not in an interface mod that is switched on |
+| every multiplayer match hangs while loading | an interface mod with a materials.json was on when the game started: switch it off and restart the game |
 | the arrow comes out of the feet | graphic_displacement of the shooter: forward, and height times 2.45 |
 | everybody moves in step | sequence_type without the 4, see part 8 |
 | "Problem Loading Data Mod" | the files were changed while the game was running. Start it again |
