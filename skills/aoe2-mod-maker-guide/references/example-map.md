@@ -1,6 +1,6 @@
 # A small complete map, to copy from
 
-One hero against three waves of enemies, with a shop that has real buttons. It shows how a script, triggers and a map work together, and most of it is worth keeping for any other idea. The same map has been played to the end in the real game (December 2026, one person).
+One hero against three waves of enemies, with a shop that has real buttons. It shows how a script, triggers and a map work together, and most of it is worth keeping for any other idea. The map it was made from has been played to the end in the real game (December 2026, one person). Newer than that, and not seen in the game yet, is only the queue that lets out one chat line a second.
 
 Contents: 1 how it fits together, 2 the script in seven parts, 3 the program that writes the map, 4 checks, 5 making it into something else.
 
