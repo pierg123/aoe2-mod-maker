@@ -377,7 +377,33 @@ def data(args):
     import lookup
 
     dat = [a for a in args if a.lower().endswith('.dat')]
-    lookup.main(dat + [a for a in args if a not in dat])
+    last = os.path.join(lookup.STORE, 'last.txt')
+    if dat or os.environ.get('AOE2_DAT') or os.path.exists(last) and os.path.exists(open(last).read()):
+        return lookup.main(dat + [a for a in args if a not in dat])
+    print(
+        "(The game's data file is not here, so this comes from our own table of the units that can be trained. For everything else give the file once:"
+    )
+    print(f' python3 {ME} <empires2_x2_p1.dat> unit 38. On the PC it lies in AoE2DE/resources/_common/dat)')
+    U, C = (json.load(open(os.path.join(H, 'ref', f))) for f in ('units.json', 'combat.json'))
+    if args[0] != 'unit':
+        return
+    for x in args[1:]:
+        L = [x] if x in U else sorted((k for k, v in C.items() if x.lower() in v['name'].lower()), key=lambda k: len(C[k]['name']))
+        L = [k for k in L if C[k]['name'].lower() == x.lower()] or L[:6]
+        for k in L:
+            u, c = U[k], C[k]
+            name = lookup.DAMAGE.get
+            hits = lambda q: ', '.join(f'{a["Amount"]} {name(a["Class"], "class")} ({a["Class"]})' for a in q if a['Amount']) or '0'
+            print(
+                f'\n{k} {c["name"]} ({u["internal_name"]}), class {c["cls"]} {lookup.CLASS.get(c["cls"], "")}: health {u["HP"]}, speed {u["Speed"]}, sight {u["LineOfSight"]}, radius {c["radius"]}, population {c["pop"]}'
+            )
+            print(f'  attack: {hits(u["Attacks"])}. armor: {hits(u["Armours"])}')
+            print(
+                f'  every {u["ReloadTime"]} s, range {u["MinRange"]} to {u["Range"]}, hits {u["AccuracyPercent"]} %, blast {u["BlastWidth"]}. '
+                + 'price: '
+                + ', '.join(f'{v} {k}' for k, v in u['Cost'].items())
+                + f', {u["TrainTime"]} s'
+            )
 
 
 def main():
