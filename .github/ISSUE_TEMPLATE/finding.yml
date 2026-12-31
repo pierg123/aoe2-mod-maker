@@ -1,0 +1,22 @@
+name: Something new about the game
+description: What the game does that the guides do not say yet, or say wrongly. One thing or a whole list
+title: "Findings: "
+labels: ["finding"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for passing this on. Everything here is public, so please leave out names, folders of your PC and files that belong to somebody else.
+  - type: textarea
+    id: findings
+    attributes:
+      label: What did you find out?
+      description: One line for each thing, with a mark in front. [game] seen in the real game, [files] read in the files of the game, [guess] a guess. A few words on how it was seen help somebody else to repeat it.
+      placeholder: "- [game] A unit named with xsSetUnitName keeps its old attack when its type gets a new one. Two riders side by side, one of them named."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the game
+      description: At the bottom of the main menu

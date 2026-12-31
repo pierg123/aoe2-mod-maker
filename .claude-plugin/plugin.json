@@ -1,0 +1,21 @@
+{
+  "name": "aoe2-mod-maker",
+  "displayName": "AoE2 Mod Maker",
+  "version": "1.0.0",
+  "description": "Make mods and custom scenarios for Age of Empires II: Definitive Edition (AoE2 DE) with Claude: maps with rules of their own, new units and abilities, sprites, balance, and tests without the game. A fan project, not an official product.",
+  "author": {
+    "name": "Baggypants"
+  },
+  "license": "MIT",
+  "keywords": [
+    "aoe2",
+    "age of empires",
+    "mod",
+    "modding",
+    "scenario",
+    "xs",
+    "sprites",
+    "game"
+  ],
+  "repository": "https://github.com/pierg123/aoe2-mod-maker"
+}

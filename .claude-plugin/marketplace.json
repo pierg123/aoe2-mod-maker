@@ -1,0 +1,14 @@
+{
+  "name": "aoe2-mod-maker",
+  "description": "AoE2 Mod Maker, a plugin that makes mods for Age of Empires II: DE.",
+  "owner": {
+    "name": "Baggypants"
+  },
+  "plugins": [
+    {
+      "name": "aoe2-mod-maker",
+      "source": "./",
+      "description": "Make mods and custom scenarios for Age of Empires II: Definitive Edition (AoE2 DE) with Claude: maps with rules of their own, new units and abilities, sprites, balance, and tests without the game. A fan project, not an official product."
+    }
+  ]
+}

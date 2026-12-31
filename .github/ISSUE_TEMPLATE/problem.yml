@@ -1,0 +1,20 @@
+name: Something does not work
+description: A script stops, a mod does not load, or Claude gets something wrong
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you ask for, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: The error message, or the first line in the chat of the game
+      description: The first line says which version of your mod is running and what its own check has found
+  - type: input
+    id: version
+    attributes:
+      label: Version of the plugin and of the game
