@@ -186,7 +186,7 @@ Pictures on buttons and panels need the second, small interface mod, see part 9 
 
 ## 5. Replays [game]
 
-A replay (.aoe2record) holds the commands, not the units. Two ways to look into it: read header and commands from the file (players, nations, map, when a building was ordered), or let a script write down the match while it is played (`xsCreateFile`), which gives the place and health of every unit but works only in a match that was started with it. The game writes its format down nowhere and changes it with updates; the open project mgz (https://pypi.org/project/mgz/) follows it. Never read the memory of the running game.
+A replay (.aoe2record) holds the commands, not the units. Two ways to look into it: read header and commands from the file (nations, map, when a building was ordered), or let a script write down the match while it is played (`xsCreateFile`), which gives the place and health of every unit but works only in a match that was started with it. The game writes its format down nowhere and changes it with updates; the open project mgz (https://pypi.org/project/mgz/) follows it. Never read the memory of the running game.
 
 ## 6. The page of a mod
 

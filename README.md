@@ -23,11 +23,21 @@ It comes with a small complete map (a hero, three waves and a shop) and a small 
 - For data mods the game's own data file, `empires2_x2_p1.dat`. You give it to Claude yourself, it is not part of this plugin.
 - A place where Claude can run Python, such as the workspace it has on claude.ai. Claude uses the free packages AoE2ScenarioParser for maps, and genieutils-py and Pillow for data mods.
 
+## What is sent where
+
+- **By the plugin itself, nothing.** It is text and data only. It runs nothing by itself, has no server, needs no account and collects nothing.
+- **To GitHub, only after your yes.** Before the first work on a mod Claude asks two things, once: whether to keep the mod in a private GitHub repository of yours, and whether you want to pass on what you find out about the game. Either answer is fine, and a no is final. After a yes to the first, the files of your mod go into that repository, in your own account. Findings are never sent for you: you get a text about the game and a link to a form on GitHub, and what you send there is public.
+- **Downloads.** To build a mod Claude gets the packages named above from PyPI, the usual place for Python packages.
+
+[PRIVACY.md](PRIVACY.md) says the same in more detail.
+
+## When something does not work
+
+Tell Claude what you see, best with a screenshot of the first line in the game's chat. The guide has a list of common problems and what they mean. Problems with the plugin itself, questions and ideas: https://github.com/pierg123/aoe2-mod-maker/issues. A security problem can be [reported privately](https://github.com/pierg123/aoe2-mod-maker/security/advisories/new).
+
 ## Good to know
 
-- This plugin is text and data only. It runs nothing by itself, has no server, needs no account and collects nothing.
 - What Claude builds has only been checked, not played, until you try it. Claude says so and asks for a screenshot of the first line in the game's chat.
-- Before the first work on a mod Claude asks two things, once: whether to keep the mod in a private GitHub repository of yours, and whether you want to pass on what you find out about the game. Either answer is fine, and a no is final. Findings are never sent for you: you get a text and a link to a form on GitHub.
 - You publish your mods yourself, from inside the game. Microsoft's [rules for shared game content](https://www.xbox.com/en-US/developers/rules) allow free mods, no selling, and nothing that looks official.
 
 ## The full version
