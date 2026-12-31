@@ -55,7 +55,7 @@ Ask first and say what you will do and for how long. Check that nobody is playin
 | an aura, poison or slowing does nothing | its switch in attribute 63 is missing, see facts.md part 2 |
 | nobody can be healed | Change Object HP also set the maximum. Use Damage Object |
 | buttons are magenta, white or empty | the second mod, "<Name> Interface", is not ticked, or the game was not restarted since |
-| a unit is invisible, or the old one flickers back | a picture is missing, or not all animations of the unit were replaced, see facts.md part 9 |
+| a unit is invisible, or the old one flickers back | a picture is missing, or not all animations of the unit were replaced, see facts.md part 9.2 |
 | the data mod stopped working after an update of the game | build it again from the new data file |
 
 ## Publishing

@@ -1,7 +1,7 @@
 {
   "name": "aoe2-mod-maker-guide",
   "displayName": "AoE2 Mod Maker Guide",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "What Claude needs to know to make mods and custom scenarios for Age of Empires II: Definitive Edition (AoE2 DE): what the game does and does not do, recipes, and worked examples of a map with a shop and of a data mod. A fan project, not an official product.",
   "author": {
     "name": "Baggypants"

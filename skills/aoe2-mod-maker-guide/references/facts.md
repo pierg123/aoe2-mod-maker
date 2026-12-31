@@ -95,7 +95,7 @@ Working code: btnReady(), btn(), echo() and clicks() in example-map.md.
 
 - [open] Whether the highFrequency rule runs in step on every PC is not known. With several people it may only read, write its own variables and call xsSendNetData; everything that changes the game happens when the message arrives.
 - [game] **The multiplayer side can be tested alone:** a private lobby with one person and AI in all other seats starts a real multiplayer match, online or with Host Game, Server, "Use Local Lan Server" (the last entry in the list). Buttons that train units, xsSendNetData, a selected hero, rows in the score box, countdowns in an objective and a whole run of an hour worked there.
-- [game] **A multiplayer match that hangs on the loading screen:** look at the interface mods first, see portraits, icons and panels in part 9. It is not the map.
+- [game] **A multiplayer match that hangs on the loading screen:** look at the interface mods first, see part 9.4. It is not the map.
 - [game] The lobby fills the computer seats of a scenario by itself. When the nations are locked, the match does not start while a seat for a person is open or closed, or while two seats carry the same number: "Please select a player index for yourself as there are unclaimed slots with locked civilizations". Every number has to be there exactly once, so put AI into every free seat. Tell players so in the description.
 - [game] People get the numbers in the order they join. A click on the number in front of a name changes it, also for an AI: that is how somebody takes another place, such as the attacker's.
 - [open] Nobody has played these maps on several PCs yet.
@@ -125,7 +125,7 @@ Working code: btnReady(), btn(), echo() and clicks() in example-map.md.
 
 ## 9. Data mods
 
-**The data file**
+### 9.1 The data file
 
 - genieutils-py reads and writes empires2_x2_p1.dat. Always start from the game's own file, never from the last build. After a game update build again: an old data file can stop working.
 - Every nation has its own copy of every unit, and civ 0 is the owner of nature with a list of its own. A change has to reach every copy that is used.
@@ -144,7 +144,7 @@ Working code: btnReady(), btn(), echo() and clicks() in example-map.md.
 - [game] The tooltip of a unit is the text with its creation or description number + 20000, the help text + 79000. The screen for picking a nation splits its description at fixed headings, so copy those from the game's own texts.
 - [game] Keep the names of ages no wider than "Imperial Age", or the technology tree cuts them off. A tile there has room for two short lines. The title of the panel at the bottom holds about 14.3 times the height of its letters (Liberation Serif Bold measures it well); a longer name loses its first letter.
 
-**Sprites (.sld)**
+### 9.2 Sprites (.sld)
 
 - Layer 0 picture, 1 shadow, 2 click mask, 3 damage, 4 player color. Without a click mask that covers the picture, things are hard to click.
 - 16 sides: the first looks to the right, then clockwise, so 4 looks at the viewer, 8 to the left and 12 away. Frames are stored side by side; their number must fit frame_count and angle_count in the data file, which can be changed to fit.
@@ -157,7 +157,7 @@ Working code: btnReady(), btn(), echo() and clicks() in example-map.md.
 - Easily missed pictures: dead_fish.walking_graphic (a shot in flight), type_50.attack_graphic_2 (a second attack), creatable.special_graphic, and the four graphics of every work task.
 - One tile is 96 by 48 pixels at x1. The game's foot soldiers are about 38 pixels high there, riders about 61 without their lance.
 
-**Shots (what a unit fires)**
+### 9.3 Shots (what a unit fires)
 
 - [files] The game's arrow has 32 directions with 11 tilts each: the first direction points right, then clockwise, and the tilt goes from 75 degrees up to 75 degrees down. sequence_type 2, mirroring_mode 24. What tumbles has one direction and many frames, as the stone of the Mangonel.
 - [files] The sound of a shot in flight sits on its graphic, its trail in dead_fish.tracking_unit, its impact in dying_graphic. The game has a laser sound of its own (656, Wwise 1794920366) and one for rockets (671, Wwise -922017041).
@@ -170,7 +170,7 @@ Working code: btnReady(), btn(), echo() and clicks() in example-map.md.
 - [game] A trail is a row of copies of one effect. dead_fish.tracking_unit_density is the distance between them in tiles: at .45 the puffs stand apart like pearls, .17 to .26 make one plume, the game itself takes .025 for gunpowder smoke, .12 for a fire ship, .2 for stones and .4 for burning arrows. Give the effect sequence_type 9, so that every puff begins with its first picture, and short pictures (.045 seconds), so that no two in a row look alike.
 - [game] Drawn shots with 32 sides and 11 tilts, thrown and rolling ones, a trail and an explosion of one's own: all seen, all right. Nobody has listened to the sounds yet.
 
-**Portraits, icons and panels (widgetui)**
+### 9.4 Portraits, icons and panels (widgetui)
 
 - [game] **An interface mod with a widgetui/materials.json of its own makes every multiplayer match hang on the loading screen,** on any map, online and in a LAN, if it was on when the game started. Found on 31 December 2026 with single matches: a mod with nothing but this one file was enough, without it the same matches began within 25 seconds. Switching it off helps only after a restart of the game. So such a mod is for playing alone. Say so in its description and on the page of the mod it belongs to. [open] Whether the file can be made in a way that does not do this.
 - [game] The game reads widgetui/materials.json once, when it starts, and only from an interface mod that is switched on. The data mod's own materials.json is ignored, its icons.json is read. So pictures of your own need a second, small mod that only names them; the picture files may lie in the data mod.
@@ -194,7 +194,7 @@ Working code: btnReady(), btn(), echo() and clicks() in example-map.md.
 - The pale parts of panels must stay pale, because the game writes dark text on them.
 - Four panel styles, CivPersian, CivThracian, CivGreek and CivMacedonian, name their age badges Archaic, Civic, Classical and PaphosImperial. The game asks for Dark, Feudal, Castle and Imperial, so add those names.
 
-**Ground and random maps**
+### 9.5 Ground and random maps
 
 - Ground: resources/_common/terrain/textures/2x/<name>.dds, DXT1, 3 mip levels. The same name replaces the game's.
 - [game] All 73 ground pictures that a map can show were replaced that way, sea, snow and ice included. terrain_block.terrains[i].name_2 in the data file says which ground uses which file. The formats differ (DXT1 with or without smaller copies, DXT5, BC7), so keep the header of the game's own file: 128 bytes, 148 for BC7. On top of the water the game adds its own glitter and the foam at the shore.
@@ -204,7 +204,7 @@ Working code: btnReady(), btn(), echo() and clicks() in example-map.md.
 - [game] A map that only shows things in rows: one small create_land for every place, each with its own land_id, then create_object with place_on_specific_land_id and set_gaia_object_only. About 140 lands worked. `#const NAME number` names any unit or ground. Mines, berries and trees are not put on the rock ground 40.
 - [game] A player gets ships only where a land of his own is water. Give everybody a second, small create_land with terrain_type WATER. Orders with set_place_for_every_player then run once for each of his lands, so the orders for the town need `terrain_to_place_on GRASS`, or a town center stands in the sea. Keep the second land about 20 tiles away from every beach. Docks can be placed where the sea is WATER, not where it is MED_WATER.
 
-**Abilities without a script**
+### 9.6 Abilities without a script
 
 - [game] Copy them from a unit of the game that has them: task 155 changes units nearby, 157 whoever is hit, 154 brings resources for a kill, 158 turns a unit into another one at a share of its health, 105 heals. 155 and 157 also need their switch in attribute 63 (type_50.break_off_combat in the file: 32 and 128). example-data-mod.md has functions for it, and every ability in it was seen in a match.
 - [game] A slowing lasts exactly as long as the task says, counted from the first hit, and hits in that time do not prolong it. Losing health adds up with every hit. For shooters and engines the task belongs to the unit, on its shot it does nothing.

@@ -18,6 +18,34 @@ Makes mods for Age of Empires II: Definitive Edition together with the person: s
 | references/testing-and-publishing.md | Installing, the first real test, common problems, publishing, the mod on GitHub |
 | ref/ | units.json: names, numbers, prices and values of units. constants.json: the constants of the script language. shapes.json: hill shapes that are safe. solid.json: objects that block walking. sound_events.json: sounds for scripts |
 
+**Do not read facts.md and recipes.md from start to end,** they are long and mostly about other things. These lines belong to the work (`sed -n '10,40p' references/facts.md`, or the file tool with offset and limit). To look for a word use grep:
+
+| Work | Lines |
+|---|---|
+| take an idea apart, say whether it can work | recipes.md 7-31, 101-121; facts.md 18-44, 94-104 |
+| a map with rules of its own: what every script has to know | facts.md 9-77 |
+| buttons, menus, things to buy | facts.md 78-93; recipes.md 34-37 |
+| waves and rounds | recipes.md 38-47 |
+| heroes, levels, items, powers | recipes.md 48-57 |
+| places that pay, income, joining, escorts, ages | recipes.md 58-67, 83-87; facts.md 105-111 |
+| computer players | recipes.md 68-74 |
+| several people in one match | facts.md 94-104; recipes.md 75-82 |
+| the end of a match, starting over, help | recipes.md 88-95 |
+| auras, poison, slowing, healing, plunder: by script and in a data mod | recipes.md 101-121, 141-163; facts.md 207-215 |
+| who wins, how hard is it, what is a unit worth | facts.md 112-125; recipes.md 96-100, 122-130 |
+| a data mod: values, prices, new units, technologies | facts.md 128-146; recipes.md 133-140, 175-178 |
+| whole nations | recipes.md 164-174; facts.md 128-146, 173-196 |
+| drawing units, workers, buildings, effects | facts.md 147-159 |
+| arrows, lasers, rockets, trails | facts.md 160-172 |
+| icons, panels, menus, the loading picture | facts.md 173-196; recipes.md 183-186 |
+| ground, trees, animals, cliffs, random maps | facts.md 197-206; recipes.md 179-182 |
+| replays and records | facts.md 227-232; recipes.md 187-190 |
+| putting a mod on the PC | facts.md 216-226; testing-and-publishing.md 3-26 |
+| testing in the real game | testing-and-publishing.md 27-60 |
+| before a mod goes up, where, texts about it | facts.md 216-226; testing-and-publishing.md 61-73, 85-88 |
+| saving a mod on GitHub | testing-and-publishing.md 74-84 |
+| the page of a mod | recipes.md 191-197 |
+
 This is the edition without programs of its own. The code stands in the guides as text: write it into the folder of the mod, never into this one, and change it there. It needs a place where Claude can run Python.
 
 **The full version** is free at https://github.com/pierg123/aoe2-mod-maker. It adds a simulator that plays a map without the game, battles with the real values of units, a map that measures what the game does, and a drawing kit for units, buildings, effects and shots. When somebody needs that, tell them once that it exists and that they can add it themselves with this address. Do not fetch it for them.

@@ -169,7 +169,7 @@ Replacing one of the game's nations is safest: new name, units, bonuses, buildin
 2. **Bonuses**: effects of the nation's own technology tree, `bonus(f, [(4, unit, class, attribute, amount), ...], [number])`. Type 4 adds, 5 multiplies, 0 sets, 1 changes a resource, 3 turns one unit into another, 102 takes a technology away. What a nation lacks is written in the same place.
 3. **What can be built and trained**: resources/_common/dat/CivTechTrees/<NATION>.json, for the screen as well as for the game. Start from BRITONS.json, which has nearly everything.
 4. **Names**: civilizations.json (internal_name, the unique unit and its texts), futuravailableunits.json with exactly the same nations.
-5. **Emblem and panel**: pictures and their names, see part 9 of facts.md.
+5. **Emblem and panel**: pictures and their names, see part 9.4 of facts.md.
 6. **Computer players** use the nation like the one it replaces. Let two of them play a match and look at what they build.
 
 ### 4.5 Technologies and texts [game]
@@ -182,7 +182,7 @@ Start from one of the game's own scripts (resources/_common/drs/gamedata_x2/Arab
 
 ### 4.7 Panels, icons, menus, loading picture [game]
 
-Pictures on buttons and panels need the second, small interface mod, see part 9 of facts.md. It makes multiplayer matches hang, so a mod for several people has to do without. The loading picture does not need it: it lies in the data mod, resources/_common/wpfg/resources/loading_slash.png.
+Pictures on buttons and panels need the second, small interface mod, see part 9.4 of facts.md. It makes multiplayer matches hang, so a mod for several people has to do without. The loading picture does not need it: it lies in the data mod, resources/_common/wpfg/resources/loading_slash.png.
 
 ## 5. Replays [game]
 

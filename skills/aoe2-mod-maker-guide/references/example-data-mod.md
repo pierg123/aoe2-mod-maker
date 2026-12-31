@@ -19,6 +19,7 @@ Save it as `build_data.py` in the folder of the mod, beside the data file. Readi
 import collections
 import copy
 import dataclasses
+import gc
 import json
 import os
 import shutil
@@ -26,6 +27,8 @@ import zipfile
 
 from genieutils.datfile import DatFile
 from PIL import Image, ImageDraw
+
+gc.disable()  # the big file is read twice as fast without Python's search for unused memory
 
 NAME, VERSION, AUTHOR = 'Sturdy Militia', '0.1.0', 'Your name'
 FOOD, WOOD, STONE, GOLD = range(4)
