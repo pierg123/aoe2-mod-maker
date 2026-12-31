@@ -212,6 +212,7 @@ Working code: btnReady(), btn(), echo() and clicks() in starter/mod/engine.xs. T
 - Inside resources: _common/scenario for maps, _common/dat for the data file, _common/drs/graphics for sprites, en/strings/key-value/key-value-modded-strings-utf8.txt for texts.
 - [game] The game finds new mods only when it starts. Restart and Play Again load a scenario file anew, so a new build of a scenario needs no restart. A new picture or data file does.
 - [game] A scenario starts from Single Player, Skirmish, Game Mode: Custom Scenario. A data mod is picked in the same place under Data Mod, and the game forgets that choice after every match.
+- [game] A data mod can bring its own scenarios in resources/_common/scenario. The list of scenarios shows them only while that data mod is chosen, together with all others.
 - Mods that replace the game's units change every scenario too. Leave Data Mod on Default when testing one.
 - [game] An old or a subscribed copy can load instead of the new one. Print the version in the first chat line. The game has also switched a subscribed copy on by itself.
 - Publish from mods\local while signed in to the Mod Manager.

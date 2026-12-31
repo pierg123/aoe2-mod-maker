@@ -48,7 +48,7 @@ Everything happens in the place where Claude runs code.
 - **Runs:** the Python and Bash scripts in this plugin, all as readable source. g++ builds a few small programs from the C++ source in this plugin: the simulator, the battle calculator and the renderer.
 - **Installs from PyPI, when a step needs them:** AoE2ScenarioParser (which brings the script checker xs-check), genieutils-py, NumPy, Pillow, SciPy and scikit-image.
 - **Downloads once, when the first human figure is drawn:** the body shapes of the MakeHuman project (CC0, free of rights), about 6 MB from raw.githubusercontent.com at one fixed version. They are lists of points, nothing in them is run. They are kept in `~/.cache/aoe2_bodies`.
-- **Sends:** nothing by itself. It has no server, asks for no account or key, and collects nothing. Only if you say yes to a GitHub repository for your mod, Claude saves the mod there, in your own account. If you want to help the plugin grow, you send a form on GitHub yourself. Both are explained below.
+- **Sends:** nothing by itself. It has no server, asks for no account or key, and collects nothing. Only if you say yes to a GitHub repository for your mod, Claude saves the mod there, in your own account. If you want to help the plugin grow, you send a form on GitHub yourself. Both are explained below, and in [PRIVACY.md](PRIVACY.md).
 
 The pictures are drawn by code, no image model is involved. The plugin reads the files you give it and writes into the folder of your mod. It brings no pictures, sounds or data file of the game, only lists of names and numbers.
 
@@ -57,7 +57,7 @@ The pictures are drawn by code, no image model is involved. The plugin reads the
 - What Claude builds has only been simulated until you play it. Claude says so, and asks for the first line of the chat and the record of your match to go on from there.
 - The maps have not been played by several people over the network yet.
 - If something does not work, send Claude a screenshot of the first line in the game's chat. It says which version is running and what the map's own check has found. Most problems that turned up so far, and what they meant, are listed in `skills/aoe2-mod-maker/references/testing-and-publishing.md`.
-- Something does not work, or you have a question: https://github.com/pierg123/aoe2-mod-maker/issues
+- Something does not work, or you have a question: https://github.com/pierg123/aoe2-mod-maker/issues. A security problem can be [reported privately](https://github.com/pierg123/aoe2-mod-maker/security/advisories/new).
 - You publish your mods yourself, from inside the game. Microsoft's [rules for shared game content](https://www.xbox.com/en-US/developers/rules) allow free mods, no selling, and nothing that looks official.
 
 ## Your mod on GitHub, if you like
