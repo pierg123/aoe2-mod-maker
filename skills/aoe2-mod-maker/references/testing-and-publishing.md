@@ -71,6 +71,22 @@ The person publishes from their own account. Prepare everything, but do not uplo
 - Microsoft's [rules for shared game content](https://www.xbox.com/en-US/developers/rules) allow free mods, no selling, no name or logo that looks official, and ask for a notice. The starters write that notice into info.json. Put it on the web page of the mod too.
 - Say on the page what has not been tested yet, for instance with several people.
 
+## The mod on GitHub
+
+Only after a yes to the question at the beginning. The folder of the mod is the repository.
+
+1. **Make it**, private, with the name of the mod. Claude's access to GitHub usually cannot do this. Give the person a link that fills in the page for them, `https://github.com/new?name=my-mod&visibility=private`. They press Create repository and leave README, .gitignore and license off. Where a GitHub command line is signed in as the person, `gh repo create my-mod --private` does the same.
+2. **Claude has to be allowed to write to it.** On claude.ai GitHub has to be connected, and Claude's GitHub app needs access to this repository. If that does not work out, say so and go on with the project kit alone.
+3. **The first save**, once all checks have passed:
+
+       cd ~/themod && git init -b main && git add -A && git status --short
+       git commit -m "0.1.0: first build" && git remote add origin https://github.com/OWNER/my-mod && git push -u origin main
+
+   Read the list before the commit. The .gitignore from new.py leaves out what the scripts make and the files of the game. For a mod that was not made with new.py, write one first. Files over 50 MB do not belong in there.
+4. **After every build that passed its checks** commit, with the version and one line on what is new, and push. A new chat clones the repository, reads the README and goes on from there.
+
+It stays private. If the person wants it public, look through it for folders of their PC, Steam numbers, keys and files of the game. Old versions stay readable, so begin a new repository with only the newest state. Put Microsoft's notice into its README.
+
 ## Telling people about it
 
 Short and in the person's own voice: what you do in the mod, how to start it, what is unfinished. Be open about the help of AI. Thank whoever had the idea and the makers of the tools: AoE2ScenarioParser (KSneijders), xs-check (Alian713), genieutils-py and aoe2techtree (SiegeEngineers).

@@ -5,6 +5,8 @@ A data mod for Age of Empires II: Definitive Edition by {AUTHOR}, made with Clau
 
 **State: read back and compared, NOT yet seen in the real game.**
 
+**GitHub repository of this mod:** not asked yet (its address, or no. Asked once before the work begins)
+
 **Pass on findings about the game to the skill's GitHub page:** not asked yet (yes or no, asked once before the work begins)
 
 ## Start here (for Claude)
@@ -15,7 +17,7 @@ A data mod for Age of Empires II: Definitive Edition by {AUTHOR}, made with Clau
     python3 stage.py 74 4 70                             # a map that shows these units and buildings at work
 
 The game's own files are not in this kit, they belong to Microsoft. On the PC: `AoE2DE\resources\_common\dat\empires2_x2_p1.dat`, `AoE2DE\widgetui\icons.json` and `materials.json`. Always build from the game's own file, never from the last build, and build again after every update of the game.
-Raise VERSION in change.py for every new build. build.py lists every value that has changed: read that list, it must hold what was asked for and nothing else.
+Raise VERSION in change.py for every new build. build.py lists every value that has changed: read that list, it must hold what was asked for and nothing else. If there is a GitHub repository, save every build there that passed.
 
 ## Where things are
 

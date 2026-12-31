@@ -5,6 +5,8 @@ An Age of Empires II: Definitive Edition scenario mod by {AUTHOR}, made with Cla
 
 **State: checked in the simulator only. NOT yet seen in the real game.**
 
+**GitHub repository of this mod:** not asked yet (its address, or no. Asked once before the work begins)
+
 **Pass on findings about the game to the skill's GitHub page:** not asked yet (yes or no, asked once before the work begins)
 
 ## Start here (for Claude)
@@ -14,7 +16,7 @@ An Age of Empires II: Definitive Edition scenario mod by {AUTHOR}, made with Cla
     bash sim/mk.sh       # the simulator: sim/play
     cd sim; ./play 1     # expect "errs 0"; VERB=1 prints every message
 
-Raise VERSION in mod/data.py for every new build. Then put the scenario into the local mods folder (leave its info.json alone there), make a new kit (python3 kit/make_kit.py) and keep it where the project is kept.
+Raise VERSION in mod/data.py for every new build. Then put the scenario into the local mods folder (leave its info.json alone there), make a new kit (python3 kit/make_kit.py) and keep it where the project is kept. If there is a GitHub repository, save the new state there too.
 
 ## Where things are
 

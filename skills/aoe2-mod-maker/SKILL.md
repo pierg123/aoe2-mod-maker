@@ -13,7 +13,7 @@ Makes mods for Age of Empires II: Definitive Edition together with the person: s
 | references/recipes.md | From an idea to its parts, and how each part is made: shop, waves, rounds, heroes, powers, places, computer players, balance, abilities, nations, random maps |
 | references/art.md | Drawing units, workers, buildings, walls with gates, effects, smoke, shots, ground and icons, and bringing them into a mod |
 | references/functions.md | The script functions these mods have used, with notes |
-| references/testing-and-publishing.md | Installing, the first real test, records of matches, common problems, publishing |
+| references/testing-and-publishing.md | Installing, the first real test, records of matches, common problems, publishing, the mod on GitHub |
 | new.py | Starts a new mod from one of the starters |
 | starter/ | A small complete scenario mod: a hero, waves and a shop, with map, script, checks, packing, and a simulator that runs the script without the game. mod/extras.xs holds more parts to copy: levels, powers, places, a cart, a computer opponent, auras, poison, healers |
 | starter_data/ | A small complete data mod, with the functions for pictures and abilities |
@@ -23,13 +23,16 @@ Makes mods for Age of Empires II: Definitive Edition together with the person: s
 
 The scripts are made for a Linux workspace with Python, pip and g++, such as Claude's own. Copy what you change into a folder of its own; this one may be read-only.
 
-## Before any work: one question
+## Before any work: two questions
 
-This skill gets better through what people find out about the game while they build. Whether somebody wants to help with that is asked first, before anything is built, drawn or changed. Once, short and friendly, for example:
+Ask both once for each mod, before anything is built, drawn or changed, in one short and friendly message and together with the questions of part 1, if there are any. For example:
 
-> Before we start: do you want your work to help improve this skill for everyone? If yes, I write down facts about the game that we find out on the way. When something big is done, you get a short text that you can send to the skill's GitHub page. It never says anything about you or your mod. Either answer is fine.
+> Two things before we start, and either answer is fine for both:
+>
+> 1. Shall I keep this mod in a private GitHub repository of yours? Then every version is saved, and a new chat can go on from there.
+> 2. May your work help improve this skill for everyone? I would write down facts about the game that we find out on the way. When something big is done, you get a short text that you can send to the skill's GitHub page. It never says anything about you or your mod.
 
-Put it into the same message as the questions of part 1, if there are any. The answer goes into the README of the project ("Pass on findings: yes" or "no"), so that no later chat asks again. No answer counts as no. After a no the subject is closed, and part 8 does not apply. Somebody who only wants to know something, without work on a mod, is not asked.
+The answers go into the README of the project ("GitHub repository" and "Pass on findings"), so that no later chat asks again. No answer counts as no. After a no the subject is closed: no repository is made (part 7) or nothing is passed on (part 8), and neither is offered again. Somebody who only wants to know something, without work on a mod, is not asked.
 
 ## 1. Settle what it is
 
@@ -111,9 +114,11 @@ Give the person the mod zip with the steps for installing it (references/testing
 
 The workspace of a chat does not last. After every build make the project kit (`python3 kit/make_kit.py`; for a data mod a zip of the folder without out/, art/out/ and the game's files) and give it to the person together with the mod zip. A new chat continues from it: unpack it and read its README.md first. Write every new lesson about the game into that README.
 
+**After a yes to GitHub**, every build that passed its checks also goes into the mod's private repository, with the version and one line on what is new. The yes covers that, so do not ask each time. A new chat clones it and goes on from there. "The mod on GitHub" in testing-and-publishing.md says how to set it up, what stays out, and what to look at before one becomes public. Never make a repository public, invite anybody or delete anything there unless the person asks for exactly that.
+
 ## 8. Pass on what was learned
 
-Only after a yes to the question at the beginning. While you work, write every fact about the game that the guides lack or have wrong into the README of the project, under "To pass on", and do not talk about it.
+Only after a yes to the second question at the beginning. While you work, write every fact about the game that the guides lack or have wrong into the README of the project, under "To pass on", and do not talk about it.
 
 Offer to pass it on only when something big is done: a mod is finished or goes up, a large problem is solved that would stop others too, or a lot has come together. Never in the middle of a task, never for a small thing, and once for each such moment. Then everything goes into one text:
 

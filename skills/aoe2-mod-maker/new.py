@@ -21,6 +21,19 @@ if os.path.exists(folder):
 if not re.fullmatch(r'[A-Za-z0-9 ]+', name):
     sys.exit('letters, digits and spaces only: the name becomes a file name')
 
+IGNORE = '''# made by the scripts
+out/
+__pycache__/
+*.pyc
+*.inc
+sim/play
+mod/lint.txt
+units.csv
+# files of the game. They belong to Microsoft
+empires2_x2_p1.dat
+icons.json
+materials.json
+'''
 leave = shutil.ignore_patterns('out', '__pycache__', '*.inc', 'play', 'lint.txt', 'starter.xs', 'units.csv')
 shutil.copytree(os.path.join(here, 'starter_data' if data else 'starter'), folder, ignore=leave)
 if data:
@@ -49,6 +62,12 @@ def settings(text):
 text = change('change.py' if data else 'mod/data.py', settings)
 author = re.search(r"\bAUTHOR = '([^']*)'", text).group(1)
 today = datetime.date.today().strftime('%d %B %Y').lstrip('0')
+open(os.path.join(folder, '.gitignore'), 'w', encoding='utf-8').write(IGNORE)  # for those who want the mod on GitHub
+if not data:  # the notes lie in kit/, GitHub shows only what lies at the top
+    front = (
+        f'# {name}\n\nA mod for Age of Empires II: Definitive Edition by {author}. How to change, build and test it: [kit/README.md](kit/README.md)\n'
+    )
+    open(os.path.join(folder, 'README.md'), 'w', encoding='utf-8').write(front)
 change('README.md' if data else 'kit/README.md', lambda t: t.replace('{NAME}', name).replace('{AUTHOR}', author).replace('{DATE}', today))
 if data:
     print(
