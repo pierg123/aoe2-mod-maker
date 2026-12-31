@@ -1,5 +1,1 @@
 blank_issues_enabled: true
-contact_links:
-  - name: Something that could harm people
-    url: https://github.com/pierg123/aoe2-mod-maker/security/advisories/new
-    about: A security problem in the plugin. This form is private, only the maker sees it.

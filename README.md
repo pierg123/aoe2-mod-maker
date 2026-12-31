@@ -57,7 +57,7 @@ The pictures are drawn by code, no image model is involved. The plugin reads the
 - What Claude builds has only been simulated until you play it. Claude says so, and asks for the first line of the chat and the record of your match to go on from there.
 - The maps have not been played by several people over the network yet.
 - If something does not work, send Claude a screenshot of the first line in the game's chat. It says which version is running and what the map's own check has found. Most problems that turned up so far, and what they meant, are listed in `skills/aoe2-mod-maker/references/testing-and-publishing.md`.
-- Something does not work, or you have a question: https://github.com/pierg123/aoe2-mod-maker/issues. A security problem can be [reported privately](https://github.com/pierg123/aoe2-mod-maker/security/advisories/new).
+- Something does not work, or you have a question: https://github.com/pierg123/aoe2-mod-maker/issues. If it is a security problem, write there only that you have found one, without details, and you get an answer on how to send them privately.
 - You publish your mods yourself, from inside the game. Microsoft's [rules for shared game content](https://www.xbox.com/en-US/developers/rules) allow free mods, no selling, and nothing that looks official.
 
 ## Your mod on GitHub, if you like
