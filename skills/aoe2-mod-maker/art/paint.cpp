@@ -239,12 +239,18 @@ extern "C" int paint(const F *V, const F *Nr, const F *Rs, const F *Rn, const F 
     }
     int sw = (int)(u1 - u0) + 6, sh = (int)(v1 - v0) + 6;
     vector<F> SM(sw * sh, -1e9f);
-    auto ras = [&](F ax, F ay, F bx, F by, F cx, F cy, int w_, int h_, auto &&fn) {
+    vector<F> SX(nv), SY(nv); // where every corner lies on the picture
+    auto ras = [&](int a, int b, int c, int w_, int h_, auto &&fn) {
+        // most triangles are smaller than a sample and hold the middle of none: those leave here, before anything costly
+        F ax = SX[a], bx = SX[b], cx = SX[c], ux = min(ax, min(bx, cx)), vx = max(ax, max(bx, cx)), mx = (vx - ux) * .001f + .002f;
+        int x0 = max(0, (int)ceilf(ux - .5f - mx)), x1 = min(w_ - 1, (int)floorf(vx - .5f + mx));
+        if (x0 > x1) return;
+        F ay = SY[a], by = SY[b], cy = SY[c], uy = min(ay, min(by, cy)), vy = max(ay, max(by, cy)), my = (vy - uy) * .001f + .002f;
+        int y0 = max(0, (int)ceilf(uy - .5f - my)), y1 = min(h_ - 1, (int)floorf(vy - .5f + my));
+        if (y0 > y1) return;
         F A = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
         if (fabsf(A) < 1e-7f) return;
         F iA = 1 / A;
-        int x0 = max(0, (int)floorf(min(ax, min(bx, cx)) - .5f)), x1 = min(w_ - 1, (int)ceilf(max(ax, max(bx, cx)) - .5f)),
-            y0 = max(0, (int)floorf(min(ay, min(by, cy)) - .5f)), y1 = min(h_ - 1, (int)ceilf(max(ay, max(by, cy)) - .5f));
         for (int y = y0; y <= y1; y++)
             for (int x = x0; x <= x1; x++) {
                 F px = x + .5f, py = y + .5f;
@@ -254,25 +260,30 @@ extern "C" int paint(const F *V, const F *Nr, const F *Rs, const F *Rn, const F 
                 fn(x, y, l0, l1, l2, A);
             }
     };
+    for (int i = 0; i < nv; i++) {
+        SX[i] = Q[i].x - u0 + 3;
+        SY[i] = Q[i].y - v0 + 3;
+    }
     for (int i = 0; i < nt; i++) {
         int a = T[i * 3], b = T[i * 3 + 1], c = T[i * 3 + 2];
-        ras(Q[a].x - u0 + 3, Q[a].y - v0 + 3, Q[b].x - u0 + 3, Q[b].y - v0 + 3, Q[c].x - u0 + 3, Q[c].y - v0 + 3, sw, sh,
-            [&](int x, int y, F l0, F l1, F l2, F) {
-                F d = Q[a].z * l0 + Q[b].z * l1 + Q[c].z * l2;
-                F &q = SM[y * sw + x];
-                if (d > q) q = d;
-            });
+        ras(a, b, c, sw, sh, [&](int x, int y, F l0, F l1, F l2, F) {
+            F d = Q[a].z * l0 + Q[b].z * l1 + Q[c].z * l2;
+            F &q = SM[y * sw + x];
+            if (d > q) q = d;
+        });
     }
     // visible surface
     vector<F> Z(w * h, -1e9f);
     vector<int> I(w * h, -1);
     vector<F> B1(w * h), B2(w * h);
     vector<uint8_t> Fl(w * h);
+    for (int i = 0; i < nv; i++) {
+        SX[i] = (hx + PX * P[i].x) * SS;
+        SY[i] = (hy - PX * P[i].y) * SS;
+    }
     for (int i = 0; i < nt; i++) {
         int a = T[i * 3], b = T[i * 3 + 1], c = T[i * 3 + 2];
-        F ax = (hx + PX * P[a].x) * SS, ay = (hy - PX * P[a].y) * SS, bx = (hx + PX * P[b].x) * SS, by = (hy - PX * P[b].y) * SS,
-          cx = (hx + PX * P[c].x) * SS, cy = (hy - PX * P[c].y) * SS;
-        ras(ax, ay, bx, by, cx, cy, w, h, [&](int x, int y, F l0, F l1, F l2, F A) {
+        ras(a, b, c, w, h, [&](int x, int y, F l0, F l1, F l2, F A) {
             F d = P[a].z * l0 + P[b].z * l1 + P[c].z * l2;
             int k = y * w + x;
             if (d > Z[k]) {
@@ -358,6 +369,12 @@ extern "C" int paint(const F *V, const F *Nr, const F *Rs, const F *Rn, const F 
         oy[i] = r * sinf(a);
     }
     F R = .105f * op[17], Rp = R * PX * SS;
+    int lx[8], ly[8];
+    for (int i = 0; i < 8; i++) {
+        F a = i * .7854f;
+        lx[i] = (int)roundf(cosf(a) * SS * .75f);
+        ly[i] = (int)roundf(sinf(a) * SS * .75f);
+    }
     vector<V3> C(w * h);
     vector<F> PCm(w * h, 0.f);
     for (int y = 0; y < h; y++)
@@ -405,8 +422,7 @@ extern "C" int paint(const F *V, const F *Nr, const F *Rs, const F *Rn, const F 
             // dark seam where something nearer overlaps
             F line = 0;
             for (int q4 = 0; q4 < 8; q4++) {
-                F a = q4 * .7854f;
-                int X = x + (int)roundf(cosf(a) * SS * .75f), Y = y + (int)roundf(sinf(a) * SS * .75f);
+                int X = x + lx[q4], Y = y + ly[q4];
                 if (X < 0 || Y < 0 || X >= w || Y >= h) continue;
                 int q = Y * w + X;
                 if (Mi[q] >= 0) {

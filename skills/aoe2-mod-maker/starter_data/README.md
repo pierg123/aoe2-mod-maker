@@ -24,10 +24,10 @@ Raise VERSION in change.py for every new build. build.py lists every value that 
 | file | what it holds |
 |---|---|
 | change.py | everything this mod changes |
-| build.py | applies it, reads the result back, packs it. Writes out/{NAME}/ and, with icons of its own, out/{NAME} Interface/. Both have to be installed and switched on. **With the Interface mod on, every multiplayer match hangs on the loading screen** (part 9 of facts.md): it is for playing alone |
+| build.py | applies it, reads the result back, packs it. Writes out/{NAME}/ and, with icons of its own, out/{NAME} Interface/. Both have to be installed and switched on. **With the Interface mod on, every multiplayer match hangs on the loading screen** (part 9.4 of facts.md): it is for playing alone |
 | sprites.py | puts pictures into the mod: units, workers, buildings, shots, ground, icons |
 | abilities.py | abilities without a script, copied from units of the game |
-| units.py | a table of all units with numbers, health and prices |
+| lookup.py | answers questions about the game's data file at once: `python3 lookup.py <the game's empires2_x2_p1.dat> find archer`, then `unit 74`, `uses 74`, `task 155`, `tech loom`, `picture 993`, `ground grass`, `table units.csv`. Ask it before writing a script of your own |
 | stage.py | a map on which the changes can be seen at work |
 | art/ | draws the pictures: things.py holds the drawings, make.py turns them into files |
 

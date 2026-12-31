@@ -12,18 +12,18 @@ import os, sys
 
 if len(sys.argv) < 2:
     sys.exit(__doc__)
-from genieutils.datfile import DatFile
 from AoE2ScenarioParser.scenarios.aoe2_de_scenario import AoE2DEScenario
 from AoE2ScenarioParser.datasets.players import ColorId
 from AoE2ScenarioParser.datasets.object_support import Civilization, StartingAge
 from AoE2ScenarioParser.datasets.trigger_lists import VictoryCondition, Operation
 from change import NAME
+from lookup import read
 
 H = os.path.dirname(os.path.abspath(__file__))
 dat = os.path.join(H, 'out', NAME, 'resources/_common/dat/empires2_x2_p1.dat')
 if not os.path.exists(dat):
     sys.exit('build the mod first: python3 build.py ...')
-f = DatFile.parse(dat)
+f = read(dat)
 unit = lambda i: next((c.units[i] for c in f.civs[1:] if i < len(c.units) and c.units[i]), None)
 workers = 'workers' in sys.argv
 ids = [int(a) for a in sys.argv[1:] if a != 'workers']

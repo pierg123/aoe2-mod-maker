@@ -38,6 +38,9 @@ leave = shutil.ignore_patterns('out', '__pycache__', '*.inc', 'play', 'lint.txt'
 shutil.copytree(os.path.join(here, 'starter_data' if data else 'starter'), folder, ignore=leave)
 if data:
     shutil.copytree(os.path.join(here, 'art'), os.path.join(folder, 'art'), ignore=leave)
+    os.makedirs(os.path.join(folder, 'ref'))
+    for f in ('starter/ref/constants.xs', 'ref/combat.json'):  # names for lookup.py
+        shutil.copy(os.path.join(here, f), os.path.join(folder, 'ref'))
 for d, _, files in os.walk(folder):  # the starter may lie in a read-only place
     os.chmod(d, 0o755)
     for f in files:

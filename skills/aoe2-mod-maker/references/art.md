@@ -12,7 +12,7 @@ Contents: 1 three ways to a picture, 2 the first ten minutes, 3 drawing each kin
 | **Own PNG files** | somebody who paints, renders in Blender or has pictures that are free to use | `python3 make.py pictures <folder> <name>`: 16 sides, or 8, or only those that look to the right, and as many steps as you like. File names: end of part 3 |
 | **The game's own tool** | artists with layered Photoshop files | `AoE2DE\Tools_Builds\Sprites\DESpriteTool.exe`, see its readme.txt. Layers are named Diffuse, Damage, Decal, AmbientOcclusion, Background, Height, Normals; files are called name_0000.psd; convert_psd.bat makes the .sld files |
 
-A new unit means about 60 pictures from each of 16 sides, so 960 in all. With the kit that is one function and one minute of computing. Say how much a wish means before you start: a unit is quick, a nation is 40 units and 30 buildings.
+A new unit means about 60 pictures from each of 16 sides, so 960 in all. With the kit that is one function and a few seconds of computing. Say how much a wish means before you start: a unit is quick, a nation is 40 units and 30 buildings.
 
 Use only pictures the person has made or may use. The game's own files stay the game's: never hand them on, and do not draw on top of them for a mod that will be shared.
 
@@ -52,7 +52,7 @@ Lengths are in tiles, a person is about 1 high before `scale`. +x is forward, +y
 
 **Creatures** (core.py, beasts.py). `biped(leg=..., torso=...)` and `quad(L=..., H=...)` are empty skeletons, dress them with `cone`, `egg`, `slab`. `chisel` cuts flat faces into an egg, so that stone and crystal keep hard edges. `ride(horse, rider, pose, attack)` joins two figures.
 
-**Workers** (work.py). Every tool and every load is a set of its own: a name that ends with _ draws the whole family (`make.py farmhand_`, about three minutes). The strokes are solved from the tool, so the whole body carries them.
+**Workers** (work.py). Every tool and every load is a set of its own: a name that ends with _ draws the whole family (`make.py farmhand_`, half a minute). The strokes are solved from the tool, so the whole body carries them.
 
 **Buildings** (houses.py). `b = House('name')`, then `box`, `cyl`, `gable`, `hip`, `cone`, `dome`, `thatch`, `door`, `window`, `banner`, `chimney`, `flag`, `barrel`, `logs`. The camera looks from the corner (-x, -y): only the walls R (towards -y) and L (towards -x) are seen, so the detail goes there. Keep the free corner in front low. The building has to cover the tiles of the one it replaces, see part 5. `b.an` and `b.frames` move parts, for a mill or a flag.
 
@@ -133,7 +133,7 @@ A soldier is about 40 pixels high and stands in a crowd of sixty.
 
 Things to know:
 
-- **Upgrades are units of their own.** Archer 4, Crossbowman 24 and Arbalester 492 need all three numbers, or the old look comes back with the upgrade. units.py lists all numbers.
+- **Upgrades are units of their own.** Archer 4, Crossbowman 24 and Arbalester 492 need all three numbers, or the old look comes back with the upgrade. `python3 lookup.py uses 4` lists what belongs together.
 - **Size of the ground in tiles:** house, mill and camps 2, barracks, range, stable, blacksmith and monastery 3, town center, market, university and castle 4, wonder 5, towers, outposts and walls 1. The town center is several units: 109, 71, 141 and 142 with the wings 618 to 620, 614 to 616, 481 to 483 and 611 to 613. Draw the whole into the main one and hide the wings.
 - Building site, collapse and rubble stay the game's own. They fit every building of the same size.
 - **Towers, castles and the town center** all shoot the same arrows of the game. To give one nation other ones, name every building that shoots in S.projectile, with `nations=[5]`, and all the ages of the tower.
@@ -224,7 +224,7 @@ Only walls and gates have an example in the kit. The same tools draw the rest, a
 | cliffs, bridges | one sheet for each kind, in which the order counts. Keep the number of pictures (cliffs 24 for 25 places) and change only the name of the file. A bridge lies level with the ground, its legs hang below |
 | fire, smoke, blood, dust, splashes, falling leaves | not .sld but particles: small JSON files in resources/_common/particles with sheets in particles/textures. particle_effect_name of a graphic names them. [game] Sheets under the names of the game are read from a data mod: the shine around heroes and the tracks in snow were seen with new pictures. Keep the size of the sheet and the places of its cells |
 | panels and windows | 16 sets in widgetui/textures/ingame/panels, all with the same openings. The bottom strip is 77 pixels high in MEDI and GREEK, 73 in the others. Pale parts have to stay pale, because the game writes dark text on them |
-| signs for victory and defeat [game] | two pictures in an interface mod, one lies over the other: part 9 of facts.md, portraits, icons and panels |
+| signs for victory and defeat [game] | two pictures in an interface mod, one lies over the other: part 9.4 of facts.md |
 | loading picture [game] | resources/_common/wpfg/resources/loading_slash.png in the data mod. Frames cover the left and the right third from 13 percent of the height, the game's logo the lower middle: put a title high and in the middle |
 
 **Places for pictures of one unit:** standing (2), falling, undead, walking, running, attack and second attack, four for every task (moving, proceeding, working, carrying), special, idle in a fight, garrison, spawning, upgrade, glow, damage steps, building site, snow, destruction, rubble, researching. One that was forgotten shows the game's own picture at some moment.

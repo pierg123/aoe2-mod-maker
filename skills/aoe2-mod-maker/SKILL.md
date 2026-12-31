@@ -9,17 +9,25 @@ Makes mods for Age of Empires II: Definitive Edition together with the person: s
 
 | In this folder | What it is |
 |---|---|
-| references/facts.md | What the game does and does not do, and how sure that is. Read it before writing a script and before saying that an idea can or cannot work |
-| references/recipes.md | From an idea to its parts, and how each part is made: shop, waves, rounds, heroes, powers, places, computer players, balance, abilities, nations, random maps |
-| references/art.md | Drawing units, workers, buildings, walls with gates, effects, smoke, shots, ground and icons, and bringing them into a mod |
-| references/functions.md | The script functions these mods have used, with notes |
-| references/testing-and-publishing.md | Installing, the first real test, records of matches, common problems, publishing, the mod on GitHub |
+| tools/ask.py | **Begin here.** Prints the rules and recipes that the work needs, and answers questions, see below |
+| references/ | the guides behind it: facts.md (what the game does and does not do, and how sure that is), recipes.md (from an idea to its parts, and how each part is made), art.md (drawing, and bringing pictures into a mod), functions.md (script functions), testing-and-publishing.md |
 | new.py | Starts a new mod from one of the starters |
 | starter/ | A small complete scenario mod: a hero, waves and a shop, with map, script, checks, packing, and a simulator that runs the script without the game. mod/extras.xs holds more parts to copy: levels, powers, places, a cart, a computer opponent, auras, poison, healers |
-| starter_data/ | A small complete data mod, with the functions for pictures and abilities |
+| starter_data/ | A small complete data mod, with the functions for pictures and abilities. lookup.py answers questions about the game's data file |
 | art/ | The drawing kit. things.py has an example of everything, shots.py makers for arrows, beams, rockets, lightning, fire, acid, crystal, sound, stings and more |
-| tools/ | battle.py lets two armies fight with the real values of the game, measure.py makes a map that measures what the game does, levels.py puts levels of difficulty on one scale, look.py shows what is inside any scenario file, hills.py finds hill shapes that freeze the game, share.py puts findings into a form that the person can send |
+| tools/ | battle.py lets two armies fight with the real values of the game, measure.py makes a map that measures what the game does, levels.py puts levels of difficulty on one scale, look.py shows what is inside any scenario file, hills.py finds hill shapes that freeze the game, check_mod.py looks through a finished mod, share.py puts findings into a form that the person can send |
 | ref/ | Unit values, safe hill shapes, objects that block walking, sound events |
+
+**Do not read the guides from start to end,** they are long and mostly about other things. Ask, in one call:
+
+    python3 <this folder>/tools/ask.py for                      the kinds of work: idea, scenario, shop, waves, hero, data, abilities, draw, shots, icons, balance, install, test, publish ...
+    python3 <this folder>/tools/ask.py for scenario shop        the rules and recipes for them, each part once, and the code to copy from
+    python3 <this folder>/tools/ask.py find poison archer       every rule, recipe and piece of code with these words
+    python3 <this folder>/tools/ask.py id castle                numbers of units, buildings, technologies, ground, sounds, constants
+    python3 <this folder>/tools/ask.py xs array                 script functions. "trigger object" shows effects and conditions, "code FILE" what a file holds
+    python3 <this folder>/tools/ask.py unit knight              with the game's data file: values, tasks, pictures. Also uses, tech, effect, task, picture, ground
+
+Do it before writing a script, before saying that an idea can or cannot work, and before drawing. In the answers [game] means seen in the real game, [files] read in its files, [open] not tried yet.
 
 The scripts are made for a Linux workspace with Python, pip and g++, such as Claude's own. Copy what you change into a folder of its own; this one may be read-only.
 
@@ -38,7 +46,7 @@ The answers go into the README of the project ("GitHub repository" and "Pass on 
 
 Go ahead when the wish is clear. Ask only what changes the build, at most three things at once: how many people play, what a player does from minute to minute, how long a match lasts. For the rest choose something sensible and say what you chose.
 
-For an idea, describe in a few sentences what playing it would be like, which part decides whether it is fun, and which part the game has not been seen doing yet. Build that part first, as a small map of its own. Part 1 of recipes.md helps to take an idea apart.
+For an idea, describe in a few sentences what playing it would be like, which part decides whether it is fun, and which part the game has not been seen doing yet. Build that part first, as a small map of its own. `ask.py for idea` helps to take an idea apart.
 
 | Wish | Way |
 |---|---|
@@ -83,20 +91,20 @@ It needs the game's own data file from the person's PC: `empires2_x2_p1.dat` in 
 
     python3 <this folder>/new.py "Name of the Mod" ~/themod "Author" --data
     cd ~/themod && pip install genieutils-py pillow
-    python3 units.py <data file> units.csv        # a table of all units: numbers, health, prices
+    python3 lookup.py <data file> find knight     # then without the file: unit 38, uses 38 (technologies and units that have to do with it), tech loom, task 155, table units.csv
     python3 build.py <data file> [folder with icons.json and materials.json]      # after writing the wish into change.py
 
 - **Values and prices:** the example in change.py shows the pattern.
-- **New units, shots, looks:** sprites.py, explained in part 5 of art.md.
+- **New units, shots, looks:** sprites.py, `ask.py for pictures`.
 - **Abilities** (gold for a kill, slowing, poison, turning into something else, healing, medics, workers that mend soldiers, auras for friends or against enemies, ignoring armor): abilities.py. Every one was seen in the real game.
 - **Is it fair?** `python3 <this folder>/tools/battle.py "10 Knight atk+2" "20 Spearman"`.
 - **Whole nations:** long work, see part 4.4 of recipes.md. Say so before starting.
 
-build.py builds the mod, reads it back and lists every value that has changed. Read that list: it must hold what was asked for, in all nations, and nothing else. Upgrades are units of their own, so a change to the Knight (38) does not reach the Cavalier (283) and the Paladin (569). Reading the file takes a minute or two. `python3 stage.py 74 4 70` makes a map on which the changed units and buildings can be seen at work.
+build.py builds the mod, reads it back and lists every value that has changed. Read that list: it must hold what was asked for, in all nations, and nothing else. Upgrades are units of their own, so a change to the Knight (38) does not reach the Cavalier (283) and the Paladin (569). A build takes about 20 seconds. `python3 stage.py 74 4 70` makes a map on which the changed units and buildings can be seen at work.
 
 ## 5. Pictures
 
-Read references/art.md first. In short: art/things.py holds one function for each thing. Copy the nearest example, change it, and look at it before writing any file:
+`ask.py for draw` has the rules. In short: art/things.py holds one function for each thing. Copy the nearest example, change it, and look at it before writing any file:
 
     cd ~/themod/art && pip install numpy pillow scipy scikit-image
     python3 make.py captain look        # a picture and a small film, in seconds
@@ -108,7 +116,7 @@ Nearly all examples of the kit have been seen in the real game beside the game's
 
 ## 6. Hand it over
 
-Give the person the mod zip with the steps for installing it (references/testing-and-publishing.md). A data mod with icons of its own comes as two mods, and both have to be switched on. With access to their folder, put it there yourself once they agree. Say plainly what has been checked and what only the real game can show. Ask for a screenshot of the first chat line, and for the record of the match.
+Look through it with `python3 <this folder>/tools/check_mod.py <mod zip>` and put right what it names. Then give the person the mod zip with the steps for installing it (`ask.py for install`). A data mod with icons of its own comes as two mods, and both have to be switched on. With access to their folder, put it there yourself once they agree. Say plainly what has been checked and what only the real game can show. Ask for a screenshot of the first chat line, and for the record of the match.
 
 ## 7. Keep what is needed to go on
 

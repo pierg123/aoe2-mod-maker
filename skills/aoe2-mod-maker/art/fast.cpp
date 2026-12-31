@@ -129,6 +129,7 @@ static bool bc4(const u8 *p, int st, u8 *out) {
     return true;
 }
 typedef vector<u8> V;
+typedef V V8;
 static void pu(V &o, const void *p, size_t n) {
     const u8 *q = (const u8 *)p;
     o.insert(o.end(), q, q + n);
@@ -287,21 +288,34 @@ extern "C" int encode_sld(const u8 *rgba, const u8 *sh, const u8 *pc, int n, int
     fclose(F);
     return (int)o.size();
 }
-extern "C" void cover(const float *xy, int nt, int W, int H, int ss, u8 *out) { // union coverage of triangles, 0..255
+// The shadow that a figure throws on the ground: turns it, lays it flat, covers the ground with its triangles and softens the edge.
+// A fine figure has many more triangles than the shadow has points, so a triangle whose points are all covered already is left out.
+extern "C" void ground(const float *V, int nv, const int *T, int nt, float c, float s, float sx, float sy, int W, int H, float hx, float hy, float PX, int ss,
+                       float op, u8 *out) {
     int w = W * ss, h = H * ss;
-    V b(w * h, 0);
+    vector<float> X(nv), Y(nv);
+    for (int i = 0; i < nv; i++) {
+        float x = V[i * 3] * c - V[i * 3 + 1] * s, y = V[i * 3] * s + V[i * 3 + 1] * c, z = max(V[i * 3 + 2], 0.f);
+        X[i] = (hx + PX * (x + z * sx)) * ss;
+        Y[i] = (hy - PX * .5f * (y + z * sy)) * ss;
+    }
+    V8 b(w * h, 0);
     for (int t = 0; t < nt; t++) {
-        const float *q = xy + t * 6;
-        float x0 = q[0] * ss, y0 = q[1] * ss, x1 = q[2] * ss, y1 = q[3] * ss, x2 = q[4] * ss, y2 = q[5] * ss;
+        const int *q = T + t * 3;
+        float x0 = X[q[0]], y0 = Y[q[0]], x1 = X[q[1]], y1 = Y[q[1]], x2 = X[q[2]], y2 = Y[q[2]];
+        int a = max(0, (int)floorf(min(x0, min(x1, x2)))), e = min(w - 1, (int)ceilf(max(x0, max(x1, x2)))), f = max(0, (int)floorf(min(y0, min(y1, y2)))),
+            d = min(h - 1, (int)ceilf(max(y0, max(y1, y2))));
+        int open = 0;
+        for (int y = f; y <= d; y++)
+            for (int x = a; x <= e; x++) open += !b[y * w + x];
+        if (!open) continue;
         float ar = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
         if (fabsf(ar) < 1e-6f) continue;
         if (ar < 0) {
             swap(x1, x2);
             swap(y1, y2);
         }
-        int a = max(0, (int)floorf(min({x0, x1, x2}))), e = min(w - 1, (int)ceilf(max({x0, x1, x2}))), c = max(0, (int)floorf(min({y0, y1, y2}))),
-            d = min(h - 1, (int)ceilf(max({y0, y1, y2})));
-        for (int y = c; y <= d; y++)
+        for (int y = f; y <= d; y++)
             for (int x = a; x <= e; x++) {
                 float px = x + .5f, py = y + .5f;
                 if ((x1 - x0) * (py - y0) - (y1 - y0) * (px - x0) >= -.5f && (x2 - x1) * (py - y1) - (y2 - y1) * (px - x1) >= -.5f &&
@@ -309,11 +323,18 @@ extern "C" void cover(const float *xy, int nt, int W, int H, int ss, u8 *out) { 
                     b[y * w + x] = 1;
             }
     }
+    vector<int> o((W + 2) * (H + 2), 0); // with an empty edge all around
     for (int y = 0; y < H; y++)
         for (int x = 0; x < W; x++) {
-            int s = 0;
+            int n = 0;
             for (int j = 0; j < ss; j++)
-                for (int i = 0; i < ss; i++) s += b[(y * ss + j) * w + x * ss + i];
-            out[y * W + x] = s * 255 / (ss * ss);
+                for (int i = 0; i < ss; i++) n += b[(y * ss + j) * w + x * ss + i];
+            o[(y + 1) * (W + 2) + x + 1] = n * 255 / (ss * ss);
+        }
+    for (int y = 0; y < H; y++)
+        for (int x = 0; x < W; x++) {
+            const int *p = &o[(y + 1) * (W + 2) + x + 1], r = W + 2;
+            float v = (p[0] * 4 + (p[-r] + p[r] + p[-1] + p[1]) * 2 + p[-r - 1] + p[r + 1] + p[-r + 1] + p[r - 1]) / 16.f * op / 255;
+            out[y * W + x] = v < 4 ? 0 : (u8)v;
         }
 }

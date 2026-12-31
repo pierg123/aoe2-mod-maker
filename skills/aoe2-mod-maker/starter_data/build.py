@@ -3,13 +3,20 @@ The folder is only needed for icons of your own.
 Always start from the game's own file (AoE2DE/resources/_common/dat), never from the last build. After an update of the game build again.
 Writes out/<NAME>/ for mods/local and out/<NAME>_mod.zip, reads the result back and says what has changed."""
 
-import sys, os, json, zipfile, shutil, collections, dataclasses
+import sys, os, json, zipfile, zlib, shutil, collections, hashlib, pickle, subprocess
 
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 if len(sys.argv) < 2:
     sys.exit(__doc__)
-from genieutils.datfile import DatFile
+from lookup import read, flat, keep, STORE
+
+if sys.argv[1] == '--read-back':  # started by itself at the end, on a second processor: is the new file whole?
+    f, want = read(sys.argv[2]), sys.argv[3]
+    sys.exit(0 if hashlib.md5(f.to_bytes()).hexdigest() == want else 'the file does not read back the same')
+from genieutils.common import ByteHandler
+from genieutils.unit import Unit
+from genieutils.versions import Version
 from PIL import Image, ImageDraw
 from change import NAME, VERSION, AUTHOR, change
 import sprites
@@ -17,21 +24,23 @@ import sprites
 NOTICE = f'Age of Empires II: Definitive Edition © Microsoft Corporation. {NAME} was created under Microsoft\'s "Game Content Usage Rules" using assets from Age of Empires II: Definitive Edition, and it is not endorsed by or affiliated with Microsoft. https://www.xbox.com/en-US/developers/rules'  # Microsoft asks for this wherever a mod is shared
 
 
-def flat(o, path=''):
-    """every number of a unit with its place, so that two units can be compared"""
-    if dataclasses.is_dataclass(o):
-        for k in dataclasses.fields(o):
-            yield from flat(getattr(o, k.name), path + '.' + k.name)
-    elif isinstance(o, (list, tuple)):
-        for i, x in enumerate(o):
-            yield from flat(x, f'{path}[{i}]')
-    else:
-        yield path[1:], o
+def parts(f):
+    """every unit, technology, effect, picture and sound as it stands in the file, to see afterwards what has changed"""
+    v = Version(f.version)
+    p = {k: [x and x.to_bytes(v) for x in getattr(f, k)] for k in ('techs', 'effects', 'graphics', 'sounds')}
+    return p | {'units': [[u and u.to_bytes(v) for u in c.units] for c in f.civs]}
 
 
 src = sys.argv[1]
-old = DatFile.parse(src)
-new = DatFile.parse(src)
+new = read(src)
+kept = os.path.join(
+    STORE, hashlib.md5(open(src, 'rb').read()).hexdigest()[:16] + '.parts.pickle'
+)  # the game's own file stays the same from build to build
+if os.path.exists(kept):
+    old = pickle.load(open(kept, 'rb'))
+else:
+    old = parts(new)
+    keep(kept, old)
 change(new)
 LISTS = sprites.finish_icons(new, sys.argv[2] if len(sys.argv) > 2 else None, NAME)
 root = os.path.join(H, 'out', NAME)
@@ -39,19 +48,30 @@ shutil.rmtree(root, ignore_errors=True)
 d = os.path.join(root, 'resources/_common/dat')
 os.makedirs(d)
 out = os.path.join(d, 'empires2_x2_p1.dat')
-new.save(out)
-back = DatFile.parse(out)
-assert back.to_bytes() == new.to_bytes(), 'the file does not read back the same'
+whole = new.to_bytes()
+pack_ = zlib.compressobj(6, zlib.DEFLATED, -15)
+open(out, 'wb').write(pack_.compress(whole) + pack_.flush())
+check = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--read-back', out, hashlib.md5(whole).hexdigest()])
+now = parts(new)
+
+
+def unit(b):
+    h = ByteHandler(memoryview(b))
+    h.version = Version(new.version)
+    return Unit.from_bytes(h)
+
+
 D = collections.defaultdict(list)
 LOOKS = ('_graphic', 'graphics', 'graphic_id', 'outline_size', 'dead_unit_id', 'icon_id')
-fresh = len(back.civs[1].units) - len(old.civs[1].units)
-for ci, (a, b) in enumerate(zip(old.civs, back.civs)):
-    for i, (u, v) in enumerate(zip(a.units, b.units)):
+fresh = len(now['units'][1]) - len(old['units'][1])
+for ci, (a, b) in enumerate(zip(old['units'], now['units'])):
+    for i, (u, v) in enumerate(zip(a, b)):
         if u == v:
             continue
         if not u or not v:
-            D[(i, (u or v).name, 'the whole unit', bool(u), bool(v))].append(ci)
+            D[(i, unit(u or v).name, 'the whole unit', bool(u), bool(v))].append(ci)
             continue
+        u, v = unit(u), unit(v)
         x, y = dict(flat(u)), dict(flat(v))
         for k in sorted(set(x) | set(y)):
             if k.startswith('bird.tasks[') and k not in x:
@@ -63,10 +83,10 @@ for (i, n, k, x, y), c in sorted(D.items(), key=str):
     m = len(set(c))
     print(f'unit {i} {n}: {k}' + (f' {x} -> {y}' if (x, y) != ('', '') else '') + f' in {m} nations' + ('' if m > 5 else f' {sorted(set(c))}'))
 if fresh:
-    print('new units:', ', '.join(f'{u.id} {u.name}' for u in back.civs[1].units[-fresh:]))
+    print('new units:', ', '.join(f'{u.id} {u.name}' for u in new.civs[1].units[-fresh:]))
 for part in ('techs', 'effects', 'graphics', 'sounds'):
-    a, b = getattr(old, part, None), getattr(back, part, None)
-    if a is not None and a != b:
+    a, b = old[part], now[part]
+    if a != b:
         print(part + ':', sum(x != y for x, y in zip(a, b)) + abs(len(a) - len(b)), 'changed')
 if not D and not fresh:
     print('no unit has changed')
@@ -97,9 +117,9 @@ def put(place, src):
 
 for place, src in sprites.FILES.items():
     put(place, src)
-G = back.graphics
+G = new.graphics
 have = {os.path.basename(p)[:-4] for p in sprites.FILES if p.endswith('.sld')}
-for g in G[len(old.graphics) :]:  # every new entry needs its file, with the right number of pictures in it
+for g in G[len(old['graphics']) :]:  # every new entry needs its file, with the right number of pictures in it
     if not g.file_name and any(d.graphic_id >= 0 for d in g.deltas):
         continue  # made of others, as a gate is of posts and a door
     assert g.file_name in have, f'{g.name}: no file {g.file_name}'
@@ -142,4 +162,6 @@ if LISTS:  # the game reads names of pictures only from an interface mod that is
 pack(root)
 if AUTHOR == 'Your name':
     print('AUTHOR in change.py is still "Your name"')
+if check.wait():
+    sys.exit('The new data file cannot be used')
 print('All read back correctly')

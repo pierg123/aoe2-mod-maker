@@ -11,7 +11,6 @@ A name from another file: python3 make.py ships.galley. A name that ends with _ 
 
 import sys, os, json, math, importlib, time, glob, re
 
-os.environ.setdefault('OMP_NUM_THREADS', str(os.cpu_count() or 1))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from core import *
 from PIL import Image, ImageFilter
@@ -59,10 +58,13 @@ def frames(u, name, sides=SIDES, zoom=1):
     A = np.zeros((len(sides), len(vs), h * zoom, w * zoom, 4), np.uint8)
     S = np.zeros(A.shape[:-1], np.uint8)
     P = S.copy()
-    for i, (v, n) in enumerate(vs):
-        for k, a in enumerate(sides):
-            A[k, i], P[k, i] = draw(f, v, n, a, w, h, hx, hy, zoom=zoom)
-            S[k, i] = ground_shadow(v, tri_, a, w, h, hx, hy, zoom=zoom)
+
+    def one(k, i):
+        (v, n), a = vs[i], sides[k]
+        A[k, i], P[k, i] = draw(f, v, n, a, w, h, hx, hy, zoom=zoom)
+        S[k, i] = ground_shadow(v, tri_, a, w, h, hx, hy, zoom=zoom)
+
+    each(one, [(k, i) for i in range(len(vs)) for k in range(len(sides))])
     return A, S, P, hx * zoom, hy * zoom
 
 
@@ -100,13 +102,9 @@ def house(b, zoom=1):
     a = math.pi / 4
     vs = [f.posed({k: g(i / n) for k, g in b.an.items()})[:2] for i in range(n)]
     w, h, hx, hy = cell([v for v, _ in vs], [a])
-    A, S, P = [], [], []
-    for v, nn in vs:
-        x, y = draw(f, v, nn, a, w, h, hx, hy, SS=4 if zoom == 1 else 3, zoom=zoom, **SOLID)
-        A.append(x)
-        P.append(y)
-        S.append(ground_shadow(v, f.b['T'], a, w, h, hx, hy, zoom=zoom))
-    return np.array(A)[None], np.array(S)[None], np.array(P)[None], hx * zoom, hy * zoom
+    im = each(lambda v, m: draw(f, v, m, a, w, h, hx, hy, SS=4 if zoom == 1 else 3, zoom=zoom, **SOLID), vs)
+    S = each(lambda v, _: ground_shadow(v, f.b['T'], a, w, h, hx, hy, zoom=zoom), vs)
+    return np.array([x for x, _ in im])[None], np.array(S)[None], np.array([y for _, y in im])[None], hx * zoom, hy * zoom
 
 
 WAYS = dict(
@@ -130,8 +128,8 @@ def pieces(jobs, zoom=1):
     hx, hy = q[:, 2].max(), q[:, 3].max()
     w, h = ((m + (q[:, i] - q[:, i + 2]).max() + 3) // 4 * 4 for i, m in ((0, hx), (1, hy)))
     w, h, hx, hy = (int(x) for x in (w, h, hx, hy))
-    im = [draw(f, v, n, a, w, h, hx, hy, SS=4 if zoom == 1 else 3, zoom=zoom, **SOLID) for f, v, n, a in F]
-    sh = [ground_shadow(v, f.b['T'], a, w, h, hx, hy, zoom=zoom) for f, v, _, a in F]
+    im = each(lambda f, v, n, a: draw(f, v, n, a, w, h, hx, hy, SS=4 if zoom == 1 else 3, zoom=zoom, **SOLID), F)
+    sh = each(lambda f, v, _, a: ground_shadow(v, f.b['T'], a, w, h, hx, hy, zoom=zoom), F)
     return np.array([x for x, _ in im]), np.array(sh), np.array([y for _, y in im]), hx * zoom, hy * zoom
 
 
@@ -190,29 +188,17 @@ def flight(u, zoom=1, sides=None, only=None):
     how = u['how']
     k, m = STEPS[how]
     r = u.get('box') or (int(np.linalg.norm(v, axis=1).max() * PX) + 7) // 4 * 4
-    A, P = [], []
     turn = [
         ry(15 * i - 75) if how == 'fly' else ry(36 * i) if how == 'whirl' else rz(25) @ rx(20) @ ry(12 * i) for i in range(m)
     ]  # ry: the nose goes down
-    for i in range(k) if sides is None else sides:
-        q = [
-            draw(
-                f,
-                np.ascontiguousarray(v @ R.T, np.float32),
-                np.ascontiguousarray(n @ R.T, np.float32),
-                -i * 2 * math.pi / k,
-                2 * r,
-                2 * r,
-                r,
-                r,
-                zoom=zoom,
-                **{**SKY, **u.get('paint', {})},
-            )
-            for R in (turn if only is None else [turn[j] for j in only])
-        ]
-        A.append([x for x, _ in q])
-        P.append([y for _, y in q])
-    A, P = np.array(A), np.array(P)
+    turn = turn if only is None else [turn[j] for j in only]
+    vs = [(np.ascontiguousarray(v @ R.T, np.float32), np.ascontiguousarray(n @ R.T, np.float32)) for R in turn]
+    look = {**SKY, **u.get('paint', {})}
+    ways = list(range(k) if sides is None else sides)
+    q = each(
+        lambda i, j: draw(f, *vs[j], -i * 2 * math.pi / k, 2 * r, 2 * r, r, r, zoom=zoom, **look), [(i, j) for i in ways for j in range(len(vs))]
+    )
+    A, P = (np.array([x[m] for x in q]).reshape(len(ways), len(vs), *q[0][m].shape) for m in (0, 1))
     if hasattr(f, 'over'):
         B = flight({**u, 'fig': f.over, 'box': r, 'paint': dict(edge=0, line=0, ao=0, cav=0, amb=1.0)}, zoom, sides, only)[0]
         m = B[..., 3] > 0

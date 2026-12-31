@@ -3,6 +3,7 @@ Everything is measured in tiles: 1.0 is the edge of a tile, a soldier is about 0
 """
 
 import numpy as np, ctypes, math, gzip, json, os, functools, subprocess, sys, tempfile, hashlib
+from concurrent.futures import ThreadPoolExecutor
 from skimage import measure
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +36,7 @@ def lib(n):
     f = f'{HERE}/{n}.cpp'
     o = f'{tempfile.gettempdir()}/aoe2art_{os.getuid() if hasattr(os,"getuid") else 0}_{n}_{hashlib.md5(open(f,"rb").read()).hexdigest()[:10]}.so'
     if not os.path.exists(o):
-        subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', '-o', o + f'.{os.getpid()}', f], check=True)
+        subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', '-o', o + f'.{os.getpid()}', f], check=True)
         os.replace(o + f'.{os.getpid()}', o)
     return ctypes.CDLL(o)
 
@@ -943,24 +944,38 @@ def draw(s, o, N, ang, W=120, H=120, hx=60, hy=84, SS=4, zoom=1, **op):
     return im, pc
 
 
+CPUS = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count() or 1
+
+
+def each(fn, jobs):
+    """fn(*job) for every job, several at once: the renderer lets go of Python while it draws. The results stand in the order of the jobs"""
+    with ThreadPoolExecutor(CPUS) as pool:
+        return list(pool.map(lambda job: fn(*job), jobs))
+
+
 def ground_shadow(o, T, ang, W, H, hx, hy, op=88, ss=3, zoom=1):
-    W, H, hx, hy = int(W * zoom), int(H * zoom), hx * zoom, hy * zoom
-    PX = 96 / math.sqrt(2) * zoom
-    c, s_ = math.cos(ang), math.sin(ang)
-    x = o[:, 0] * c - o[:, 1] * s_
-    y = o[:, 0] * s_ + o[:, 1] * c
-    z = np.maximum(o[:, 2], 0)
-    x = x + z * SUN_SH[0]
-    y = y + z * SUN_SH[1]
-    xy = np.stack([hx + PX * x, hy - PX * 0.5 * y], -1)[T].astype(np.float32).reshape(-1, 6).copy(order='C')
-    out = np.zeros((H, W), np.uint8)
-    LF.cover(cp(xy), len(xy), W, H, ss, cp(out))
-    o = out.astype(np.float32)
-    q = np.pad(o, 1)
-    o = (q[1:-1, 1:-1] * 4 + (q[:-2, 1:-1] + q[2:, 1:-1] + q[1:-1, :-2] + q[1:-1, 2:]) * 2 + q[:-2, :-2] + q[2:, 2:] + q[:-2, 2:] + q[2:, :-2]) / 16
-    o = o * op / 255
-    o[o < 4] = 0
-    return o.astype(np.uint8)
+    out = np.zeros((int(H * zoom), int(W * zoom)), np.uint8)
+    n = ctypes.c_float
+    o = np.ascontiguousarray(o, np.float32)
+    LF.ground(
+        cp(o),
+        len(o),
+        cp(T),
+        len(T),
+        n(math.cos(ang)),
+        n(math.sin(ang)),
+        n(SUN_SH[0]),
+        n(SUN_SH[1]),
+        out.shape[1],
+        out.shape[0],
+        n(hx * zoom),
+        n(hy * zoom),
+        n(PX * zoom),
+        ss,
+        n(op),
+        cp(out),
+    )
+    return out
 
 
 def comp(im, sh, pc, bg=(104, 120, 78), col=(30, 72, 214)):

@@ -12,7 +12,8 @@ Everything in this picture was drawn by the plugin's own kit. It is put together
 - **Data mods:** new units, other values and prices, new nations, and abilities such as auras, poison, slowing, healing and plunder.
 - **Pictures:** a drawing kit for units, workers, buildings, spell effects, arrows, lasers, rockets, ground and icons. It writes the kinds of files the game reads.
 - **Checks before you play:** a simulator runs the script of a map without the game and reports known mistakes. Two armies can fight with the real values of the game, to see whether something is fair.
-- **Straight answers:** a list of what the game does and does not do, with a mark for everything that was seen in a real match.
+- **Straight answers:** a list of what the game does and does not do, with a mark for everything that was seen in a real match. With the game's data file also what is in it: "which technologies touch the Knight", "which units have an aura, and how strong is it".
+- **A last look before you publish:** missing notices, wrong versions, leftover test maps, a picture of the wrong kind, private folders.
 
 ## Examples from the drawing kit
 
@@ -48,6 +49,7 @@ Everything happens in the place where Claude runs code.
 - **Runs:** the Python and Bash scripts in this plugin, all as readable source. g++ builds a few small programs from the C++ source in this plugin: the simulator, the battle calculator and the renderer.
 - **Installs from PyPI, when a step needs them:** AoE2ScenarioParser (which brings the script checker xs-check), genieutils-py, NumPy, Pillow, SciPy and scikit-image.
 - **Downloads once, when the first human figure is drawn:** the body shapes of the MakeHuman project (CC0, free of rights), about 6 MB from raw.githubusercontent.com at one fixed version. They are lists of points, nothing in them is run. They are kept in `~/.cache/aoe2_bodies`.
+- **Keeps:** what it has read from the game's data file you gave it, about 150 MB in `~/.cache/aoe2_dat`, so that the next question takes a second instead of ten. It can be deleted at any time.
 - **Sends:** nothing by itself. It has no server, asks for no account or key, and collects nothing. Only if you say yes to a GitHub repository for your mod, Claude saves the mod there, in your own account. If you want to help the plugin grow, you send a form on GitHub yourself. Both are explained below, and in [PRIVACY.md](PRIVACY.md).
 
 The pictures are drawn by code, no image model is involved. The plugin reads the files you give it and writes into the folder of your mod. It brings no pictures, sounds or data file of the game, only lists of names and numbers.

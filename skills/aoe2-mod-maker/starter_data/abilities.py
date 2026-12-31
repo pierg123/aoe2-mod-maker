@@ -249,9 +249,9 @@ def mends(f, per_second=2.0, classes=SOLDIERS, workers=(156, 222), nations=None)
 if __name__ == '__main__':
     if len(sys.argv) < 3:
         sys.exit(__doc__)
-    from genieutils.datfile import DatFile
+    from lookup import read
 
-    f = DatFile.parse(sys.argv[1])
+    f = read(sys.argv[1])
     for i in map(int, sys.argv[2:]):
         u = next((c.units[i] for c in f.civs[1:] if i < len(c.units) and c.units[i]), None)
         if not u:
