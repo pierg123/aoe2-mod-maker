@@ -33,7 +33,7 @@ It comes with a small complete map (a hero, three waves and a shop) and a small 
 
 ## When something does not work
 
-Tell Claude what you see, best with a screenshot of the first line in the game's chat. The guide has a list of common problems and what they mean. Problems with the plugin itself, questions and ideas: https://github.com/pierg123/aoe2-mod-maker/issues. A security problem can be [reported privately](https://github.com/pierg123/aoe2-mod-maker/security/advisories/new).
+Tell Claude what you see, best with a screenshot of the first line in the game's chat. The guide has a list of common problems and what they mean. Problems with the plugin itself, questions and ideas: https://github.com/pierg123/aoe2-mod-maker/issues. If it is a security problem, write there only that you have found one, without details, and you get an answer on how to send them privately.
 
 ## Good to know
 
