@@ -11,7 +11,29 @@ ref/traits.json holds what makes the Unique Units special: volleys, charged firs
 end of the call leaves all of that out, to see what a trait is worth.
 """
 
-import json, os, re, subprocess, sys, tempfile, hashlib
+import json, os, re, stat, subprocess, sys, tempfile, hashlib
+
+
+def own_folder(name):
+    """A folder for what these scripts keep, which only this user can write to: ~/.cache/<name>, or a folder of this user's own in the temp folder.
+    Not the temp folder itself: on a computer with several users somebody else could put a file of theirs there under the name that is looked for."""
+    me = os.getuid() if hasattr(os, 'getuid') else None
+    temp = os.path.join(tempfile.gettempdir(), f'aoe2_{me}')
+    for base in (os.path.join(os.path.expanduser('~'), '.cache'), temp):
+        d = os.path.join(base, name)
+        try:
+            os.makedirs(d, mode=0o700, exist_ok=True)
+            for x in [d, temp] if base == temp else [d]:
+                s = os.lstat(x)
+                if not stat.S_ISDIR(s.st_mode) or (me is not None and s.st_uid != me):
+                    raise OSError(x + ' is not a folder of this user')
+                if s.st_mode & 0o022:
+                    os.chmod(x, 0o700)
+            return d
+        except OSError:
+            pass
+    return tempfile.mkdtemp(prefix=f'aoe2_{name}_')
+
 
 H = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(H, '..', 'ref')
@@ -113,14 +135,13 @@ def fight(a, b, games=200):
                 cost[r] = cost.get(r, 0) + int(n) * x
         armies.append(L)
         info.append((' + '.join(names), cost))
-    d = os.path.join(
-        tempfile.gettempdir(), 'aoe2_battle_' + hashlib.md5((MAIN + open(os.path.join(H, 'battle.hpp')).read()).encode()).hexdigest()[:10]
-    )
+    d = os.path.join(own_folder('aoe2_build'), 'battle_' + hashlib.md5((MAIN + open(os.path.join(H, 'battle.hpp')).read()).encode()).hexdigest()[:10])
     exe = os.path.join(d, 'battle')
     if not os.path.exists(exe):
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'main.cpp'), 'w').write(MAIN)
-        subprocess.run(['g++', '-std=c++17', '-O2', '-w', '-I', H, '-o', exe, os.path.join(d, 'main.cpp')], check=True)
+        subprocess.run(['g++', '-std=c++17', '-O2', '-w', '-I', H, '-o', f'{exe}.{os.getpid()}', os.path.join(d, 'main.cpp')], check=True)
+        os.replace(f'{exe}.{os.getpid()}', exe)  # whole or not there, also when two of these run at once
     q = f'{len(specs)}\n' + '\n'.join(specs) + '\n' + '\n'.join(f'{len(L)} ' + ' '.join(f'{n} {k}' for n, k in L) for L in armies) + f'\n{games}\n'
     r = [float(x) for x in subprocess.run([exe], input=q, capture_output=True, text=True, check=True).stdout.split()]
     return r[0] / games, r[1] / games, r[2], r[3], r[4], info

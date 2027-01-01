@@ -15,10 +15,33 @@ find takes several words and looks through units, technologies, pictures and gro
 Needs: pip install genieutils-py. In a script: from lookup import read; f = read('empires2_x2_p1.dat') reads twice as fast as DatFile.parse.
 """
 
-import collections, csv, dataclasses, gc, hashlib, json, os, pickle, re, signal, sys
+import collections, csv, dataclasses, gc, hashlib, json, os, pickle, re, signal, stat, sys, tempfile
 
 H = os.path.dirname(os.path.abspath(__file__))
-STORE = os.path.join(os.path.expanduser('~') if os.access(os.path.expanduser('~'), os.W_OK) else '/tmp', '.cache', 'aoe2_dat')
+
+
+def own_folder(name):
+    """A folder for what these scripts keep, which only this user can write to: ~/.cache/<name>, or a folder of this user's own in the temp folder.
+    Not the temp folder itself: on a computer with several users somebody else could put a file of theirs there under the name that is looked for."""
+    me = os.getuid() if hasattr(os, 'getuid') else None
+    temp = os.path.join(tempfile.gettempdir(), f'aoe2_{me}')
+    for base in (os.path.join(os.path.expanduser('~'), '.cache'), temp):
+        d = os.path.join(base, name)
+        try:
+            os.makedirs(d, mode=0o700, exist_ok=True)
+            for x in [d, temp] if base == temp else [d]:
+                s = os.lstat(x)
+                if not stat.S_ISDIR(s.st_mode) or (me is not None and s.st_uid != me):
+                    raise OSError(x + ' is not a folder of this user')
+                if s.st_mode & 0o022:
+                    os.chmod(x, 0o700)
+            return d
+        except OSError:
+            pass
+    return tempfile.mkdtemp(prefix=f'aoe2_{name}_')
+
+
+STORE = own_folder('aoe2_dat')  # what is read from it is trusted like a program, so nobody else may be able to write there
 
 
 def read(path):

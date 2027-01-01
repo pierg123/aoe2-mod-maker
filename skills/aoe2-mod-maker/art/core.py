@@ -2,13 +2,36 @@
 Everything is measured in tiles: 1.0 is the edge of a tile, a soldier is about 0.95 high. x points forward, y to the left, z up. Angles are in degrees.
 """
 
-import numpy as np, ctypes, math, gzip, json, os, functools, subprocess, sys, tempfile, hashlib
+import numpy as np, ctypes, math, gzip, json, os, functools, subprocess, sys, tempfile, hashlib, stat, platform
 from concurrent.futures import ThreadPoolExecutor
 from skimage import measure
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-HOME = os.path.expanduser('~')
-BODIES = os.environ.get('AOE2_BODIES') or os.path.join(HOME + '/.cache' if os.access(HOME, os.W_OK) else tempfile.gettempdir(), 'aoe2_bodies')
+
+
+def own_folder(name):
+    """A folder for what these scripts keep, which only this user can write to: ~/.cache/<name>, or a folder of this user's own in the temp folder.
+    Not the temp folder itself: on a computer with several users somebody else could put a file of theirs there under the name that is looked for."""
+    me = os.getuid() if hasattr(os, 'getuid') else None
+    temp = os.path.join(tempfile.gettempdir(), f'aoe2_{me}')
+    for base in (os.path.join(os.path.expanduser('~'), '.cache'), temp):
+        d = os.path.join(base, name)
+        try:
+            os.makedirs(d, mode=0o700, exist_ok=True)
+            for x in [d, temp] if base == temp else [d]:
+                s = os.lstat(x)
+                if not stat.S_ISDIR(s.st_mode) or (me is not None and s.st_uid != me):
+                    raise OSError(x + ' is not a folder of this user')
+                if s.st_mode & 0o022:
+                    os.chmod(x, 0o700)
+            return d
+        except OSError:
+            pass
+    return tempfile.mkdtemp(prefix=f'aoe2_{name}_')
+
+
+BODIES = os.environ.get('AOE2_BODIES') or own_folder('aoe2_bodies')
+BUILT = own_folder('aoe2_build')
 PX = 96 / math.sqrt(2)
 R_ = math.radians
 VP = ctypes.c_void_p
@@ -31,10 +54,20 @@ def data(p):
     return f
 
 
+def cpu():
+    """a word for this processor. What -march=native has built must not be loaded on another kind, and BUILT can outlive the machine"""
+    try:
+        with open('/proc/cpuinfo') as f:
+            t = next(l for l in f if l.startswith(('flags', 'Features')))
+    except (OSError, StopIteration):
+        t = platform.machine() + platform.processor()
+    return hashlib.md5(t.encode()).hexdigest()[:6]
+
+
 def lib(n):
-    """compiles a C++ file of this folder once and loads it. The result lies in the temp folder, because this folder may be read-only"""
+    """compiles a C++ file of this folder once and loads it. The result lies in BUILT, a folder of this user's own, because this folder may be read-only"""
     f = f'{HERE}/{n}.cpp'
-    o = f'{tempfile.gettempdir()}/aoe2art_{os.getuid() if hasattr(os,"getuid") else 0}_{n}_{hashlib.md5(open(f,"rb").read()).hexdigest()[:10]}.so'
+    o = os.path.join(BUILT, f'{n}_{hashlib.md5(open(f, "rb").read()).hexdigest()[:10]}_{cpu()}.so')
     if not os.path.exists(o):
         subprocess.run(['g++', '-O3', '-march=native', '-ffast-math', '-shared', '-fPIC', '-o', o + f'.{os.getpid()}', f], check=True)
         os.replace(o + f'.{os.getpid()}', o)

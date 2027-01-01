@@ -21,6 +21,9 @@ from PIL import Image, ImageDraw
 from change import NAME, VERSION, AUTHOR, change
 import sprites
 
+if not NAME.strip('. ') or set('/\\') & set(NAME):  # NAME becomes a folder in out/ that is emptied and filled again. With '..' that would be the folder above
+    raise SystemExit(f'NAME is {NAME!r}. It becomes the name of a folder: no slash, and not only dots or spaces. Nothing was changed')
+
 NOTICE = f'Age of Empires II: Definitive Edition © Microsoft Corporation. {NAME} was created under Microsoft\'s "Game Content Usage Rules" using assets from Age of Empires II: Definitive Edition, and it is not endorsed by or affiliated with Microsoft. https://www.xbox.com/en-US/developers/rules'  # Microsoft asks for this wherever a mod is shared
 
 

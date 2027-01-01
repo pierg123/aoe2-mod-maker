@@ -30,7 +30,7 @@ Makes mods for Age of Empires II: Definitive Edition together with the person: s
 
 Do it before writing a script, before saying that an idea can or cannot work, and before drawing. In the answers [game] means seen in the real game, [files] read in its files, [open] not tried yet.
 
-The scripts are made for a Linux workspace with Python, pip and g++, such as Claude's own. Copy what you change into a folder of its own; this one may be read-only.
+The scripts are made for a Linux workspace with Python, pip and g++, such as Claude's own. Copy what you change into a folder of its own; this one may be read-only. On a person's own computer install the Python packages into a virtual environment or with `pip install --user`, never with sudo.
 
 ## Before any work: two questions
 
