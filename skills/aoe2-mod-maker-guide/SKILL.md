@@ -41,9 +41,9 @@ Makes mods for Age of Empires II: Definitive Edition together with the person: s
 | arrows, lasers, rockets, trails | facts.md 190-202 |
 | icons, panels, menus, the loading picture | facts.md 203-227; recipes.md 188-191 |
 | ground pictures, trees, animals, cliffs | facts.md 228-239 |
-| a random map: land, woods and towns made anew for every match | maps.md 11-88, 160-170; recipes.md 182-187 |
-| a random map on the game's own shared parts, so that every game mode works | maps.md 89-109, 151-159 |
-| rules, changed values, ships, roads or a ready-made scenario in a random map | maps.md 110-150, 171-187 |
+| a random map: land, woods and towns made anew for every match | maps.md 11-89, 161-173; recipes.md 182-187 |
+| a random map on the game's own shared parts, so that every game mode works | maps.md 90-110, 152-160 |
+| rules, changed values, ships, roads or a ready-made scenario in a random map | maps.md 111-151, 174-190 |
 | replays and records | facts.md 265-270; recipes.md 192-195 |
 | putting a mod on the PC | facts.md 249-264; testing-and-publishing.md 3-26 |
 | testing in the real game | testing-and-publishing.md 27-60 |
@@ -109,7 +109,7 @@ Follow example-random-map.md: write its map into the folder of a mod, then chang
 
 The game never says that a map script is wrong. It skips what it does not understand and still makes a map, without the gold or the Town Center that the wrong line was meant to give. So do the five checks at the end of example-random-map.md after every change. What no check can tell is whether everything found room: ask the person to look at the smallest map with the most players, and say which game modes the map is made for.
 
-The example map has passed the check of the full version, but nobody has seen it in the real game yet (December 2026). Say so.
+The example map has been played in the real game (December 2026, one person against three computer players on the smallest size): a full start for everybody, its rules and both switches. One line came after that test and has not been seen yet: with WALLED the towns stand nearer the middle. What you change has not been seen either, so say so and ask for a first look early.
 
 ## 5. Hand it over
 

@@ -1,6 +1,6 @@
 # Example: a random map
 
-A small complete random map for two to eight players: open land with woods, hills, cliffs and ponds, the usual start around every Town Center, relics and far gold in the wilds. It has passed the check of the full version of this skill. Nobody has seen it in the real game yet (December 2026): say so, and ask the person for a first look early.
+A small complete random map for two to eight players: open land with woods, hills, cliffs and ponds, the usual start around every Town Center, relics and far gold in the wilds. It has passed the check of the full version of this skill and was played in the real game in December 2026, by one person against three computer players on the smallest size: everybody had a full start, and the computer players built and gathered. What you change has not been seen: say so, and ask the person for a first look early.
 
 maps.md explains every part. ref/rms-words.json lists every command and attribute with the place where it belongs and the number of values it takes, ref/rms-names.json every name that the game knows by itself.
 
@@ -51,7 +51,7 @@ A switch at the top is on when its line stands without the comment marks.
 
 <PLAYER_SETUP>
 	random_placement                  /* everybody on a ring around the middle, teams side by side when Team Together is ticked */
-	ai_info_map_type ARABIA 0 0 0     /* tells the computer players what kind of map this is: kind, nomad, walled in, shown name */
+	ai_info_map_type ARABIA 0 0 0     /* tells the computer players what kind of map this is: kind, nomad start, woods between all players, shown or not */
 
 	if RICH
 		effect_amount MOD_RESOURCE AMOUNT_STARTING_GOLD ATTR_ADD 300
@@ -68,6 +68,9 @@ A switch at the top is on when its line stands without the comment marks.
 		base_size 12                  /* a square of 25 by 25 tiles around the Town Center is always his */
 		clumping_factor 15
 		border_fuzziness 20
+		if WALLED
+			circle_radius 32 0        /* the towns stand on a ring, this far from the middle in percent of the map's width. Nearer the edge a wall runs off the map */
+		endif
 	}
 
 <ELEVATION_GENERATION>
@@ -189,7 +192,8 @@ A switch at the top is on when its line stands without the comment marks.
 	endif
 
 	if WALLED
-		create_object WALL            /* same nearest and farthest distance: a closed ring. The gates come by themselves */
+		create_object WALL            /* same nearest and farthest distance: a ring of stone wall. The gates come by themselves.
+		                                 A wood on the line leaves a gap there, and the edge of the map cuts the wall off */
 		{
 			set_place_for_every_player
 			min_distance_to_players 18
@@ -434,7 +438,7 @@ A switch at the top is on when its line stands without the comment marks.
 
 ## Rules the map may bring along
 
-Put `#includeXS examplemap_rules.xs` in place of the line `/* RULES */` of the map, and this file into resources/_common/xs of the mod. Whether its rule runs during the match has not been seen yet.
+Put `#includeXS examplemap_rules.xs` in place of the line `/* RULES */` of the map, and this file into resources/_common/xs of the mod. Both parts were seen working in a match of one person against computer players: the stone of `main()`, and the ten gold of the rule every 30 seconds, by the numbers for the first time after 30 seconds. With several people nobody has tried it.
 
 ```c
 // Example Map: rules that the map brings along. The map names this file with #includeXS, the game sends it to everybody in a lobby.
