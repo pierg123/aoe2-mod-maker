@@ -27,7 +27,7 @@
 
 <PLAYER_SETUP>
 	random_placement                  /* everybody on a ring around the middle, teams side by side when Team Together is ticked */
-	ai_info_map_type ARABIA 0 0 0     /* tells the computer players what kind of map this is: kind, nomad, walled in, shown name */
+	ai_info_map_type ARABIA 0 0 0     /* tells the computer players what kind of map this is: kind, nomad start, woods between all players, shown or not */
 
 	if RICH
 		effect_amount MOD_RESOURCE AMOUNT_STARTING_GOLD ATTR_ADD 300
