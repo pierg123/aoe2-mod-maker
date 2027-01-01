@@ -2,7 +2,7 @@ Age of Empires II: Definitive Edition (c) Microsoft Corporation. AoE2 Mod Maker 
 
 In this folder
   ref/units.json   from aoe2techtree by SiegeEngineers, https://github.com/SiegeEngineers/aoe2techtree, shortened, MIT License, printed below. The names of the units come from AoE2ScenarioParser.
-  ref/constants.json, ref/shapes.json, ref/solid.json and ref/sound_events.json are lists of names and numbers read from the game's own files.
+  ref/constants.json, ref/shapes.json, ref/solid.json, ref/sound_events.json, ref/rms-words.json and ref/rms-names.json are lists of names and numbers read from the game's own files.
   Everything else was written for this guide and the mods behind it, together with Claude.
 
 Used by the examples, not in this folder

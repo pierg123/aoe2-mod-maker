@@ -1,11 +1,11 @@
 ---
 name: aoe2-mod-maker-guide
-description: "Use to make, change, check or publish mods and custom scenarios for Age of Empires II: Definitive Edition (AoE2, AoE2 DE): turning an idea into a playable map, XS scripts and triggers, shops, waves, heroes and computer opponents, unit stats and prices, abilities, new units and nations, balance, installing, or judging if a mod idea can work. Also when someone shares an .aoe2scenario or .xs file or empires2_x2_p1.dat. Not for strategy or help with playing the game."
+description: "Use to make, change, check or publish mods and custom scenarios for Age of Empires II: Definitive Edition (AoE2, AoE2 DE): turning an idea into a playable map, XS scripts and triggers, random map scripts, shops, waves, heroes and computer opponents, unit stats and prices, abilities, new units and nations, balance, installing, or judging if a mod idea can work. Also when someone shares an .aoe2scenario or .xs file or empires2_x2_p1.dat. Not for strategy or help with playing the game."
 ---
 
 # AoE2 Mod Maker Guide
 
-Makes mods for Age of Empires II: Definitive Edition together with the person: scenario mods (a map with rules of its own, written in the game's script language XS) and data mods (other values, prices and abilities, new units and nations for normal matches). The rules and examples come from several real mods. Begin with the examples instead of from nothing.
+Makes mods for Age of Empires II: Definitive Edition together with the person: scenario mods (a map with rules of its own, written in the game's script language XS), data mods (other values, prices and abilities, new units and nations for normal matches) and random maps (land, woods and towns made anew for every match). The rules and examples come from several real mods. Begin with the examples instead of from nothing.
 
 | In this folder | What it is |
 |---|---|
@@ -14,37 +14,42 @@ Makes mods for Age of Empires II: Definitive Edition together with the person: s
 | references/example-map.md | A small complete scenario mod to copy from: script, the program that writes the map, and checks |
 | references/script-parts.md | More parts for a script: levels, powers, places, a cart, a computer opponent, auras, poison, healers |
 | references/example-data-mod.md | A small complete data mod: the program that builds it, new units, abilities |
+| references/maps.md | Random maps: how the game reads a script, its seven sections, what every player needs, the game's own shared parts, recipes, testing |
+| references/example-random-map.md | A small complete random map to copy from, with the files of its mod and the checks to do by hand |
 | references/functions.md | The script functions these mods have used, with notes |
 | references/testing-and-publishing.md | Installing, the first real test, common problems, publishing, the mod on GitHub |
-| ref/ | units.json: names, numbers, prices and values of units. constants.json: the constants of the script language. shapes.json: hill shapes that are safe. solid.json: objects that block walking. sound_events.json: sounds for scripts |
+| ref/ | units.json: names, numbers, prices and values of units. constants.json: the constants of the script language. shapes.json: hill shapes that are safe. solid.json: objects that block walking. sound_events.json: sounds for scripts. rms-words.json and rms-names.json: the words and names of random map scripts |
 
 **Do not read facts.md and recipes.md from start to end,** they are long and mostly about other things. These lines belong to the work (`sed -n '10,40p' references/facts.md`, or the file tool with offset and limit). To look for a word use grep:
 
 | Work | Lines |
 |---|---|
-| take an idea apart, say whether it can work | recipes.md 7-31, 101-121; facts.md 18-44, 94-104 |
-| a map with rules of its own: what every script has to know | facts.md 9-77 |
-| buttons, menus, things to buy | facts.md 78-93; recipes.md 34-37 |
+| take an idea apart, say whether it can work | recipes.md 7-31, 102-122; facts.md 18-53, 110-130 |
+| a map with rules of its own: what every script has to know | facts.md 9-92 |
+| buttons, menus, things to buy | facts.md 93-109; recipes.md 34-37 |
 | waves and rounds | recipes.md 38-47 |
 | heroes, levels, items, powers | recipes.md 48-57 |
-| places that pay, income, joining, escorts, ages | recipes.md 58-67, 83-87; facts.md 105-111 |
+| places that pay, income, joining, escorts, ages | recipes.md 58-67, 83-87; facts.md 131-137 |
 | computer players | recipes.md 68-74 |
-| several people in one match | facts.md 94-104; recipes.md 75-82 |
+| several people in one match | facts.md 110-130; recipes.md 75-82 |
 | the end of a match, starting over, help | recipes.md 88-95 |
-| auras, poison, slowing, healing, plunder: by script and in a data mod | recipes.md 101-121, 141-163; facts.md 207-215 |
-| who wins, how hard is it, what is a unit worth | facts.md 112-125; recipes.md 96-100, 122-130 |
-| a data mod: values, prices, new units, technologies | facts.md 128-146; recipes.md 133-140, 175-178 |
-| whole nations | recipes.md 164-174; facts.md 128-146, 173-196 |
-| drawing units, workers, buildings, effects | facts.md 147-159 |
-| arrows, lasers, rockets, trails | facts.md 160-172 |
-| icons, panels, menus, the loading picture | facts.md 173-196; recipes.md 183-186 |
-| ground, trees, animals, cliffs, random maps | facts.md 197-206; recipes.md 179-182 |
-| replays and records | facts.md 227-232; recipes.md 187-190 |
-| putting a mod on the PC | facts.md 216-226; testing-and-publishing.md 3-26 |
+| auras, poison, slowing, healing, plunder: by script and in a data mod | recipes.md 102-122, 144-166; facts.md 240-248 |
+| who wins, how hard is it, what is a unit worth | facts.md 138-153; recipes.md 96-101, 123-133 |
+| a data mod: values, prices, new units, technologies | facts.md 156-176; recipes.md 136-143, 178-181 |
+| whole nations | recipes.md 167-177; facts.md 156-176, 203-227 |
+| drawing units, workers, buildings, effects | facts.md 177-189 |
+| arrows, lasers, rockets, trails | facts.md 190-202 |
+| icons, panels, menus, the loading picture | facts.md 203-227; recipes.md 188-191 |
+| ground pictures, trees, animals, cliffs | facts.md 228-239 |
+| a random map: land, woods and towns made anew for every match | maps.md 11-88, 160-170; recipes.md 182-187 |
+| a random map on the game's own shared parts, so that every game mode works | maps.md 89-109, 151-159 |
+| rules, changed values, ships, roads or a ready-made scenario in a random map | maps.md 110-150, 171-187 |
+| replays and records | facts.md 265-270; recipes.md 192-195 |
+| putting a mod on the PC | facts.md 249-264; testing-and-publishing.md 3-26 |
 | testing in the real game | testing-and-publishing.md 27-60 |
-| before a mod goes up, where, texts about it | facts.md 216-226; testing-and-publishing.md 61-73, 85-88 |
+| before a mod goes up, where, texts about it | facts.md 249-264; testing-and-publishing.md 61-73, 85-88 |
 | saving a mod on GitHub | testing-and-publishing.md 74-84 |
-| the page of a mod | recipes.md 191-197 |
+| the page of a mod | recipes.md 196-202 |
 
 This is the edition without programs of its own. The code stands in the guides as text: write it into the folder of the mod, never into this one, and change it there. It needs a place where Claude can run Python.
 
@@ -72,6 +77,7 @@ For an idea, describe in a few sentences what playing it would be like, which pa
 | a map with new rules: waves, heroes, shops, rounds | part 2 |
 | a change to a scenario they already have | part 3 |
 | other values, prices or abilities, new units, new nations for normal matches | part 4 |
+| a map that is new in every match, for the Random Map mode with all its settings | part 4a |
 
 Plan for at most 400 units on the map in total, across all players.
 
@@ -96,6 +102,14 @@ Follow example-data-mod.md. It needs the game's own data file from the person's 
 The program lists every value that has changed. Read that list: it must hold what was asked for, in all nations, and nothing else. Upgrades are units of their own, so a change to the Knight (38) does not reach the Cavalier (283) and the Paladin (569). Whole nations are long work, see part 4.4 of recipes.md. Say so before starting.
 
 New units look like one of the game's own here. For new pictures there is the drawing kit of the full version. Whatever is drawn has to be original or free to use.
+
+## 4a. A random map
+
+Follow example-random-map.md: write its map into the folder of a mod, then change it in small steps. maps.md has the rules, ref/rms-words.json every word with its place and the number of its values, ref/rms-names.json every name the game knows.
+
+The game never says that a map script is wrong. It skips what it does not understand and still makes a map, without the gold or the Town Center that the wrong line was meant to give. So do the five checks at the end of example-random-map.md after every change. What no check can tell is whether everything found room: ask the person to look at the smallest map with the most players, and say which game modes the map is made for.
+
+The example map has passed the check of the full version, but nobody has seen it in the real game yet (December 2026). Say so.
 
 ## 5. Hand it over
 

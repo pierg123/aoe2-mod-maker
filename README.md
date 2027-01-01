@@ -6,14 +6,16 @@ Make mods for Age of Empires II: Definitive Edition by telling Claude what you h
 
 - **Maps with rules of their own:** waves, heroes with levels, shops with real buttons, rounds, places to hold, computer opponents.
 - **Data mods:** other values and prices, new units, new nations, and abilities such as auras, poison, slowing, healing and plunder.
+- **Random maps:** land, woods and towns made anew for every match, for the Random Map mode.
 - **Straight answers:** a list of what the game does and does not do, with a mark for everything that was seen in a real match.
 
-It comes with a small complete map (a hero, three waves and a shop) and a small complete data mod. Claude copies them into the folder of your mod and changes them from there.
+It comes with a small complete map (a hero, three waves and a shop), a small complete data mod and a small complete random map. Claude copies them into the folder of your mod and changes them from there.
 
 ## Things to ask
 
 - "Make a map where one hero defends a village against waves, with a shop between the waves."
 - "Make Skirmishers 10 wood cheaper and give the Huskarl a healing aura."
+- "Make a random map with a walled town for everybody and twice the usual gold."
 - "Could a mod work where fallen enemies join your army?"
 - "Look at this .aoe2scenario file and tell me what its triggers do."
 
