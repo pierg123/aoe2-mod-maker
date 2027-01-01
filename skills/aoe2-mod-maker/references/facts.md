@@ -36,11 +36,20 @@ Contents: 1 what ends or freezes a match, 2 units, 3 script language, 4 text and
 - [game] The code aegis works for computer players as well: their base stands within minutes.
 - [game] A computer player with an AI trains units in its first seconds. Count what stands on the map, not what was planned.
 - [files] New units made by triggers or scripts need numbers above everything on the map: set um.reference_id_generator in build.py.
-- [game] A living unit changes sides with xsSetUnitOwner in the middle of a fight. With xsStopUnit and a stance right after it, eight of eight fought for the new side and nobody hit his own.
+- [game] A living unit changes sides with xsSetUnitOwner in the middle of a fight. With xsStopUnit and a stance right after it, eight of eight fought for the new side and nobody hit his own. The same in a LAN match and in both directions, also back to the old owner after the battle.
+- [game] A unit without a projectile strikes from a distance when only its range is raised: a swordsman with range 5 hurt somebody 5.4 tiles away, directly and without a shot. With the pictures, the name and the icon of a monk (all of them values a script can set) it makes a caster without a data mod.
 - [game] Trees: a trigger with Remove Object for player 0 and an area takes a block of nine at once. xsRemoveUnit does nothing to them, moving them away works. xsGetUnitTargetUnitId does not say which tree a villager cuts.
 - [game] **A script can give units abilities, without a data mod**: riding damage, auras, slowing, poison, healing, plunder. recipes.md 2.12 and extras.xs.
 - [game] Attribute 63, "combat ability", is a sum of switches: 1 ignores armor, 2 as buildings have it, 4 every hit strips a point of armor, 8 shoots at the ground, 16 as archers have it, 32 the auras of the unit work, 64 [files] grows with the number of its kind, 128 what acts on a hit works. Without 32 or 128 the ability sleeps and no error tells you.
 - [game] Attributes 109 (heals itself, health a minute) and 66 (who stands up where it falls) only count for units made after the change.
+- [game] A script can create the units of every nation for any player, Unique Units included. The nations of expansions that the player does not own show a padlock in the lobby, but chosen from a list of the mod they work all the same.
+- [game] A match that starts in the Dark Age brings no improvement of the nation chosen in the lobby, so a script that sets every number itself knows them all. A hidden Town Center and Siege Workshop work there too.
+- [game] Arrows at somebody who comes straight towards the shooter hit, also without Ballistics. Only movement to the side lets them miss. Slow infantry therefore loses clearly more on its way to archers than a rule "moving targets are missed" would say.
+- [game] The extra arrows of units that fire several at once scatter and do much less than the first one. The bullets of an Organ Gun nearly all find somebody.
+- [game] The blades of Chakram Throwers hurt everybody on their way at least as much as the target: against crowds they are worth a third more than their numbers say.
+- [game] Areas reach fewer units than their radius says, because soldiers do not stand as close as they could: the stones of Mangonels act as if with two thirds of it, trampling elephants with half.
+- [game] The wind-up before a blow costs riders and infantry nothing that shows in a battle. For shooters it does.
+- [game] xsCreateUnit with foundation false also makes a finished building: a Castle created for a player in the first second stood complete at its place and served as his Castle for the match.
 
 ## 3. The script language (XS)
 
@@ -58,6 +67,10 @@ Contents: 1 what ends or freezes a match, 2 units, 3 script language, 4 text and
 - [game] `rule ... active highFrequency` ran 69 to 72 times a second on one day, 55 to 60 on another. A trigger that loops runs once a second, whether it has a condition or not.
 - Put anything that has never been tried into a trigger of its own, so that an error there cannot stop the main script. Write the game's constants as numbers (gen.py does).
 - [files] The numbers of constants change with updates of the game. The list in starter/ref/constants.xs is the game's own of December 2026. In it cAttributeResearch is 3, cNumCivs 62 and cSentinelEndClass 968; another list had 2, 63 and 965.
+- [game] xsGetPlayerCivilization(player) says which nation was chosen in the lobby of a scenario, for people and computers, as long as the scenario leaves the nations open (lock_civ False).
+- [game] A script can play a computer seat on its own: xsGetDifficulty reads the lobby's AI Difficulty, xsCreateUnit puts bought units at a spawn point, xsCreateUnit with foundation true lays a foundation that villagers sent onto it with xsTaskUnits build, and an age paid by script is finished with xsResearchTechnology after a timer.
+- [reported] The update after the public preview of 9 November 2026 brings script functions for a panel that lets one player choose between two answers (xsCreateDecision, xsGetDecisionChoice, xsClearDecision), for who stands on a tile (xsGetUnitsOnTile and two more) and for the name of a kind of unit (xsSetObjectName). They are listed in part 12 of the functions. Not seen in a game yet. (preview notes, November 2026)
+- [files] The game's own Effects.xs is read into every match and holds what its technologies call: the llama of the Incas, handicaps, the auras of the newest nations. It is the makers' own example of xsEffectAmount with whole classes, and its loops end with `<=` as well as `<`. (the game's files, December 2026)
 
 ## 4. Text and screen
 
@@ -74,6 +87,8 @@ Contents: 1 what ends or freezes a match, 2 units, 3 script language, 4 text and
 - [game] **Free text that stays on the screen: the score box.** xsSetPlayerName(player, text) changes a row at any time, 105 letters fit, the box grows to the left. Silent seats (no AI, locked personality, neutral, a hidden Town Center and Siege Workshop) give rows of their own. Behind the text the score stays visible. Rows with the same score stand with the highest player number on top. Pointing at a row shows nothing.
 - [files] Icons to point at exist only as buttons of a selected building. The queue at the top of the screen has one fixed text for everything in it.
 - [files] xsUnsyncGetPlayerSelectedUnitIds tells what is selected, so selecting a unit can bring up a text about it. For the screen only.
+- [game] The warning "... is attacking you" shows the name of the player and comes several times in a longer battle. With a long text put there by xsSetPlayerName it fills the chat with that text, so write such rows only between battles.
+- [files] The game names ten colour tags for the start of a chat line: cColorBlue, cColorRed, cColorGreen, cColorYellow, cColorAqua, cColorPurple, cColorGray, cColorOrange, cColorWhite, cColorBlack, which stand for "<BLUE>" and so on. (the game's files, December 2026)
 
 ## 5. A menu of buttons in a building
 
@@ -90,17 +105,28 @@ How a script lets people choose something, although the game has no way to add c
 9. [files] A second menu behind a button needs the same guard against double clicks as a new phase, and its way back must not lie where the first menu has a button that cannot be undone. In a test, selling the last item also bought housing.
 
 Working code: btnReady(), btn(), echo() and clicks() in starter/mod/engine.xs. The shop of the starter uses them.
+- [game] A place in the last column of the panel is never empty: without a button of ours the game shows its own "Set Gather Point" there. Fill it, if only with a hint.
 
 ## 6. Several people
 
 - [open] Whether the highFrequency rule runs in step on every PC is not known. With several people it may only read, write its own variables and call xsSendNetData; everything that changes the game happens when the message arrives. Let the simulator check this.
 - [game] **The multiplayer side can be tested alone:** a private lobby with one person and AI in all other seats starts a real multiplayer match, online or with Host Game, Server, "Use Local Lan Server" (the last entry in the list). Buttons that train units, xsSendNetData, a selected hero, rows in the score box, countdowns in an objective and a whole run of an hour worked there.
 - [game] **A multiplayer match that hangs on the loading screen:** look at the interface mods first, see part 9.4. It is not the map.
-- [game] The lobby fills the computer seats of a scenario by itself. When the nations are locked, the match does not start while a seat for a person is open or closed, or while two seats carry the same number: "Please select a player index for yourself as there are unclaimed slots with locked civilizations". Every number has to be there exactly once, so put AI into every free seat. Tell players so in the description.
-- [game] People get the numbers in the order they join. A click on the number in front of a name changes it, also for an AI: that is how somebody takes another place, such as the attacker's.
+- [game] **Seats in the lobby.** The lobby fills the computer seats of a scenario by itself: they say AI without an arrow, and nobody can change them. A seat for people says Open with an arrow (Open, Closed, AI) and shows its number, color and nation only once somebody has it.
+- [game] **Leave the nations of people's seats open** (lock_civ False). One locked nation on a seat that nobody takes keeps the match from starting: "Please select a player index for yourself as there are unclaimed slots with locked civilizations". With open nations the match starts with empty seats, and nobody has to set anything to AI.
+- [game] With open nations everybody brings the one he picked last, and most of the 62 change health, attack, speed or prices of units. A script takes that back in a second: it reads every value from a computer seat, whose nation nobody can change (xsGetObjectAttribute with four arguments, xsPlayerAttribute), and writes it for the others (xsEffectAmount). 143 values for the Hindustanis, afterwards all units were equal. Which values can differ stands in the data file.
+- [game] Empty seats are left out when the game numbers the players: with only the seats 1, 5, 6 and 7 taken, the script knows players 1 to 4, while triggers still use the numbers of the scenario. The place of a hidden starting building tells who sits where.
+- [game] **Teams from the lobby:** the Team boxes can only be clicked when the scenario allows it (allow_players_choose_teams; lock_teams may stay on). In the first second xsGetDiplomacy shows them: ally with the same number, enemy with another one, enemy too between a player with a number and a seat without. Without any numbers the stances of the scenario stay.
+- [game] People get the numbers in the order they join. A click on the number in front of a name changes it, also for an AI. Two traps: people with the same number share one player, as the note in the lobby says, and an AI that the host adds gets the number of its line even if somebody has it already.
+- [game] The list of maps in the lobby shows for every seat HU or AI, the name the scenario gives the player (about 16 letters, longer ones are cut on both sides) and the nation. It is the best place to say who is who: Defender 1, Attacker (alone), Computer.
+- [game] The number under Players in Create Lobby does not limit a scenario: with 2, a map of seven seats showed all of them. [open] Whether a third person could then join. Tell people to choose 8.
 - [open] Nobody has played these maps on several PCs yet.
 - [files] A player's number in the scenario and his place in the lobby need not be the same. Translate it once at the start (xsGetWorldPlayerId) and check it against the units that stand on the map.
 - Functions with Unsync in their name answer differently on every PC. Use the answer for nothing but the screen, or send it on with xsSendNetData.
+- [game] A seat set to no AI with its personality locked (AoE2ScenarioParser set_none_ai and lock_personality) still shows Open in a multiplayer lobby, so a person can take it.
+- [files] The lobby sends a scenario to everybody, but not the pictures that lie beside it in the mod folder. Whoever has not subscribed sees the game's own picture of that name, for example a flag where the mod has a portal. The match itself is the same.
+- [game] A 2v2 map ran with an empty seat in a local lobby: the script finds everybody by the place of his tower, gives the empty seat a number that nobody has and sets nothing for it. Battle, clock, warnings and the list of players were right.
+- [reported] A scenario with only 23 triggers ran well alone and lagged badly with two people. The effect that sets a chronometer back was the suspect, which nobody proved. Keep countdowns in the script and leave only areas to triggers. (forum, October 2026)
 
 ## 7. Technologies and prices
 
@@ -117,11 +143,13 @@ Working code: btnReady(), btn(), echo() and clicks() in starter/mod/engine.xs. T
 - A published map can write a small record of every run (about 30 KB) that players send in. A recording (.aoe2record) holds the clicks, not what the script offered.
 - A win rate needs 300 simulated games or more. With 150 it can be off by 8 points.
 - Win rates near 0 or 100 cannot be compared. Give every game a random factor for the size of the waves and fit at which factor a player wins half of them: that puts all levels on one scale and shows whether Normal is really the middle. 200 games a level give about 3 percent. tools/levels.py does it with any simulator.
-- [game] In one map the real defenders died two to three times as fast as in the simulator, for a reason not yet known. [open] One thing to check: the map starts in the Imperial Age. The script sets health, attack, armor and speed itself, but not range, accuracy and rate of fire, which Fletching, Bodkin Arrow, Ballistics and Thumb Ring have already raised by then (see part 2). So compare a real match first (sim/readlog.py), correct the simulator, and only then change the balance.
+- [game] In one map the real defenders died two to three times as fast as in the simulator. The reason was a mistake the simulator did not know: units with a name of their own stop following their type (see part 2), so no hero had ever grown. When game and simulator disagree that much, measure single values in the real game first, then put what was found into the simulator, and only then change the balance.
 - A hidden test mode that plays by itself, switched on by one trigger, gives real matches without anybody clicking. Leave test maps out before publishing.
 - [game] The game's own computer player does not understand an economy where units are bought at once: at Standard it bought no army in 7 minutes, it only aged up and took the center with its starting units. Script the opponent instead.
 - [game] Powers and items that answer to a death add up over everybody who stands near: six heroes with "enemies that die near this hero often rise for you" made about 200 fighters out of one wave of 100. Let every fallen unit rise once at most, and let only the strongest of several auras count.
 - [files] Is it as hard for a team as for one player? Give every simulated run a random factor on the size of the waves and fit at which factor half the runs are won, once alone and once for each size of team. Then set the extra waves for a team so that both figures agree, for every level by itself. 100 to 160 runs give 3 to 5 percent. A wave that only grows with the sum of the armies is too easy for a team.
+- [game] The battle simulator against the real game: in 879 small duels (5 to 60 units, 110 kinds of units against the usual ones) the same winner in 91 of 100, correlation 0.95; in twelve battles of 40 to 210 mixed units the same winner in 10 of 12, with real battles about 12 percent longer.
+- [files] When an army has a price and also a size limit, let the size follow the price exactly. With coarse sizes some squads took half the room for their gold, and late in a match nothing but masses of these could win. Look for such holes with a search for the best army within gold and room, not only with fair duels.
 
 ## 9. Data mods
 
@@ -143,6 +171,8 @@ Working code: btnReady(), btn(), echo() and clicks() in starter/mod/engine.xs. T
 - [game] civilizations.json may name a new nation (internal_name). futuravailableunits.json must then list exactly the same nations, and the game looks for the pictures <Name>Icon, CivEmblem<Name> and IconsMenuTechtree<Name>.
 - [game] The tooltip of a unit is the text with its creation or description number + 20000, the help text + 79000. The screen for picking a nation splits its description at fixed headings, so copy those from the game's own texts.
 - [game] Keep the names of ages no wider than "Imperial Age", or the technology tree cuts them off. A tile there has room for two short lines. The title of the panel at the bottom holds about 14.3 times the height of its letters (Liberation Serif Bold measures it well); a longer name loses its first letter.
+- [reported] New in the data file with the update after the public preview of November 2026: flag 64 on the task Stingers (157) lets a unit act when it is hit instead of when it attacks, the Phantom Var of a ground says what it is (2 forest, 4 farm, 8 shallows to build on, 16 pasture), and walls, gates and farms are unconvertible by the hero flag "cannot convert" instead of by their class. (preview notes, November 2026)
+- [reported] Sounds are packed in Wwise files whose numbers are not the numbers of the sound events, so a sound cannot be swapped by the name of a file alone. In autumn 2026 replacing one with a .wav worked for interface sounds only. The update after the preview of November 2026 ships wwise/AudioDefinitions.zip, the list of all sound events. (forum and preview notes, 2026)
 
 ### 9.2 Sprites (.sld)
 
@@ -193,14 +223,17 @@ Working code: btnReady(), btn(), echo() and clicks() in starter/mod/engine.xs. T
 - [game] resources/_common/wpfg (emblems, menu art) does load from a data mod.
 - The pale parts of panels must stay pale, because the game writes dark text on them.
 - Four panel styles, CivPersian, CivThracian, CivGreek and CivMacedonian, name their age badges Archaic, Civic, Classical and PaphosImperial. The game asks for Dark, Feudal, Castle and Imperial, so add those names.
+- [reported] The update after the public preview of November 2026 reads a moddedmaterials.json, in which a mod names only its new or changed materials instead of carrying the whole materials.json. Try it as the cure for the hanging multiplayer matches above as soon as a game has it. Screens, panels and materials are then also read again when a mod is switched on or off, without starting the game again. (preview notes, November 2026)
 
 ### 9.5 Ground and random maps
+
+Random maps have a guide of their own, maps.md, with a starter and a checker. Below is what our mods saw.
 
 - Ground: resources/_common/terrain/textures/2x/<name>.dds, DXT1, 3 mip levels. The same name replaces the game's.
 - [game] All 73 ground pictures that a map can show were replaced that way, sea, snow and ice included. terrain_block.terrains[i].name_2 in the data file says which ground uses which file. The formats differ (DXT1 with or without smaller copies, DXT5, BC7), so keep the header of the game's own file: 128 bytes, 148 for BC7. On top of the water the game adds its own glitter and the foam at the shore.
 - [game] A ground picture covers ten by ten tiles. Its right side points up and right on the screen, its bottom down and right, and everything is flattened by half. So lines that shall run level on the screen go down to the right at 45 degrees in the picture, and a drawing has to be stretched to double height before it is turned.
 - [game] The ground types called Moddable (84 to 87) turn into plain grass when a map is made. 83, 100, 102 and 129 worked.
-- [game] Random maps go into random-map-scripts and show up under Map Style: Custom, those of a data mod only while it is chosen. Their picture is a question mark; one was tried at nine places of the data mod and none was read. Entries in a maps.json appear in the Standard list, but the match then fails to start.
+- [game] Random maps go into random-map-scripts and show up under Map Style: Custom, those of a data mod only while it is chosen. Their picture is a question mark; one was tried at nine places of the data mod and none was read. [reported] Its place is beside the script, under the script's name. Entries in a maps.json appear in the Standard list, but the match then fails to start.
 - [game] A map that only shows things in rows: one small create_land for every place, each with its own land_id, then create_object with place_on_specific_land_id and set_gaia_object_only. About 140 lands worked. `#const NAME number` names any unit or ground. Mines, berries and trees are not put on the rock ground 40.
 - [game] A player gets ships only where a land of his own is water. Give everybody a second, small create_land with terrain_type WATER. Orders with set_place_for_every_player then run once for each of his lands, so the orders for the town need `terrain_to_place_on GRASS`, or a town center stands in the sea. Keep the second land about 20 tiles away from every beach. Docks can be placed where the sea is WATER, not where it is MED_WATER.
 
@@ -223,6 +256,11 @@ Working code: btnReady(), btn(), echo() and clicks() in starter/mod/engine.xs. T
 - Mods that replace the game's units change every scenario too. Leave Data Mod on Default when testing one.
 - [game] An old or a subscribed copy can load instead of the new one. Print the version in the first chat line. The game has also switched a subscribed copy on by itself.
 - Publish from mods\local while signed in to the Mod Manager.
+- [game] In Update Mod, File Details counts only the files under resources: a mod with one scenario showed 0 MB (1 files) with info.json and thumbnail.png beside it.
+- [game] The Update Mod form shows the published description as one paragraph without its line breaks, so text added at its end follows after a space.
+- [game] Check For Update on the subscribed copy fetches a new version at once; the list of scenarios then shows the time of the upload in UTC.
+- [reported] From the update after the public preview of November 2026 a changed data file no longer breaks a running game: the change counts when the next single match or scenario test starts. Until a game has it, close the game before copying a data file. (preview notes, November 2026)
+- [reported] Publishing failed for one person because the thumbnail was called .JPEG, and for everybody for some hours on 18 October 2026. When Submit shows a circle for a second and then nothing, check the names of the files first, then try again later. (forum, October 2026)
 
 ## 11. Replays
 

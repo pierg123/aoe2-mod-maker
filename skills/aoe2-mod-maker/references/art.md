@@ -12,6 +12,8 @@ Contents: 1 three ways to a picture, 2 the first ten minutes, 3 drawing each kin
 | **Own PNG files** | somebody who paints, renders in Blender or has pictures that are free to use | `python3 make.py pictures <folder> <name>`: 16 sides, or 8, or only those that look to the right, and as many steps as you like. File names: end of part 3 |
 | **The game's own tool** | artists with layered Photoshop files | `AoE2DE\Tools_Builds\Sprites\DESpriteTool.exe`, see its readme.txt. Layers are named Diffuse, Damage, Decal, AmbientOcclusion, Background, Height, Normals; files are called name_0000.psd; convert_psd.bat makes the .sld files |
 
+[files] `AoE2DE\Tools_Builds` holds more: AdvancedGenieEditor3.exe (the editor for the data file, free software, github.com/Tapsa/AGE), ArtDesk.exe, texconv.exe and texassemble.exe (Microsoft's tools for .dds files), and Sprites\settings.json with what DESpriteTool assumes: 16 sides for units and one for buildings, the palettes, how strong damage and shadows are. It also turns old .slp files into .smx (Sprites\SLP).
+
 A new unit means about 60 pictures from each of 16 sides, so 960 in all. With the kit that is one function and a few seconds of computing. Say how much a wish means before you start: a unit is quick, a nation is 40 units and 30 buildings.
 
 Use only pictures the person has made or may use. The game's own files stay the game's: never hand them on, and do not draw on top of them for a mod that will be shared.

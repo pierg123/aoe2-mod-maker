@@ -1165,3 +1165,15 @@ extern const int cHillModeOneElevationDifference = 3;
 extern const int cMoveAlgorithmNone = 0;
 extern const int cMoveAlgorithmUseStopSprite = 1;
 extern const int cDoubleClickSelectById = 255;
+// colour tags for the start of a chat line, and one name that stands for another (from the game's file of 31 October 2026)
+extern const string cColorBlue = "<BLUE>";
+extern const string cColorRed = "<RED>";
+extern const string cColorGreen = "<GREEN>";
+extern const string cColorYellow = "<YELLOW>";
+extern const string cColorAqua = "<AQUA>";
+extern const string cColorPurple = "<PURPLE>";
+extern const string cColorGray = "<GRAY>";
+extern const string cColorOrange = "<ORANGE>";
+extern const string cColorWhite = "<WHITE>";
+extern const string cColorBlack = "<BLACK>";
+extern const int cDoubleClickSelectionBehaviour = cRunPattern;

@@ -10,6 +10,7 @@ Everything in this picture was drawn by the plugin's own kit. It is put together
 
 - **Maps with rules of their own:** waves, heroes with levels, shops, rounds, places to hold, computer opponents.
 - **Data mods:** new units, other values and prices, new nations, and abilities such as auras, poison, slowing, healing and plunder.
+- **Random maps:** land, woods and towns made anew for every match, for the Random Map mode. A check reads the script as the game does and names every line the game would skip without a word.
 - **Pictures:** a drawing kit for units, workers, buildings, spell effects, arrows, lasers, rockets, ground and icons. It writes the kinds of files the game reads.
 - **Checks before you play:** a simulator runs the script of a map without the game and reports known mistakes. Two armies can fight with the real values of the game, to see whether something is fair.
 - **Straight answers:** a list of what the game does and does not do, with a mark for everything that was seen in a real match. With the game's data file also what is in it: "which technologies touch the Knight", "which units have an aura, and how strong is it".
@@ -27,6 +28,7 @@ These come with it, to be used as they are or changed.
 
 - "Make a map where one hero defends a village against waves, with a shop between the waves."
 - "Make Skirmishers 10 wood cheaper and give the Huskarl a healing aura."
+- "Make a random map with a walled town for everybody and twice the usual gold."
 - "Draw an archer with a green hood who shoots burning arrows."
 - "Look at this .aoe2scenario file and tell me what its triggers do."
 

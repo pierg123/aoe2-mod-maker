@@ -1,26 +1,27 @@
 ---
 name: aoe2-mod-maker
-description: "Use to make, change, check or publish mods and custom scenarios for Age of Empires II: Definitive Edition (AoE2, AoE2 DE): turning an idea into a playable map, XS scripts and triggers, shops, waves, heroes and computer opponents, new units and abilities, unit stats and prices, drawing sprites (units, workers, buildings, walls, spell effects, arrows, lasers, rockets, ground, icons), balance, testing a map without the game, reading match records, or judging if a mod idea can work. Also when someone shares an .aoe2scenario, .xs, .xsdat or .sld file or empires2_x2_p1.dat. Not for strategy or help with playing the game."
+description: "Use to make, change, check or publish mods and custom scenarios for Age of Empires II: Definitive Edition (AoE2, AoE2 DE): turning an idea into a playable map, XS scripts and triggers, random map scripts, shops, waves, heroes and computer opponents, new units and abilities, unit stats and prices, drawing sprites (units, workers, buildings, walls, spell effects, arrows, lasers, rockets, ground, icons), balance, testing a map without the game, reading match records, or judging if a mod idea can work. Also when someone shares an .aoe2scenario, .rms, .xs, .xsdat or .sld file or empires2_x2_p1.dat. Not for strategy or help with playing the game."
 ---
 
 # AoE2 Mod Maker
 
-Makes mods for Age of Empires II: Definitive Edition together with the person: scenario mods (a map with rules of its own, written in the game's script language XS) and data mods (new units, looks, shots, abilities, prices and nations for normal matches). The starters, checks, drawings and rules in this folder come from several real mods. Begin with them instead of from nothing.
+Makes mods for Age of Empires II: Definitive Edition together with the person: scenario mods (a map with rules of its own, written in the game's script language XS), data mods (new units, looks, shots, abilities, prices and nations for normal matches) and random maps (land, woods and towns made anew for every match). The starters, checks, drawings and rules in this folder come from several real mods. Begin with them instead of from nothing.
 
 | In this folder | What it is |
 |---|---|
 | tools/ask.py | **Begin here.** Prints the rules and recipes that the work needs, and answers questions, see below |
-| references/ | the guides behind it: facts.md (what the game does and does not do, and how sure that is), recipes.md (from an idea to its parts, and how each part is made), art.md (drawing, and bringing pictures into a mod), functions.md (script functions), testing-and-publishing.md |
+| references/ | the guides behind it: facts.md (what the game does and does not do, and how sure that is), recipes.md (from an idea to its parts, and how each part is made), art.md (drawing, and bringing pictures into a mod), maps.md (random maps), functions.md (script functions), testing-and-publishing.md |
 | new.py | Starts a new mod from one of the starters |
 | starter/ | A small complete scenario mod: a hero, waves and a shop, with map, script, checks, packing, and a simulator that runs the script without the game. mod/extras.xs holds more parts to copy: levels, powers, places, a cart, a computer opponent, auras, poison, healers |
 | starter_data/ | A small complete data mod, with the functions for pictures and abilities. lookup.py answers questions about the game's data file |
+| starter_map/ | A small complete random map for two to eight players, with the picture for the list of maps and, if wanted, rules of its own |
 | art/ | The drawing kit. things.py has an example of everything, shots.py makers for arrows, beams, rockets, lightning, fire, acid, crystal, sound, stings and more |
-| tools/ | battle.py lets two armies fight with the real values of the game, measure.py makes a map that measures what the game does, levels.py puts levels of difficulty on one scale, look.py shows what is inside any scenario file, hills.py finds hill shapes that freeze the game, check_mod.py looks through a finished mod, share.py puts findings into a form that the person can send |
-| ref/ | Unit values, safe hill shapes, objects that block walking, sound events |
+| tools/ | battle.py lets two armies fight with the real values of the game, measure.py makes a map that measures what the game does, levels.py puts levels of difficulty on one scale, look.py shows what is inside any scenario file, hills.py finds hill shapes that freeze the game, check_mod.py looks through a finished mod, rms_check.py reads a random map script as the game does and says what it would skip, share.py puts findings into a form that the person can send |
+| ref/ | Unit values, safe hill shapes, objects that block walking, sound events, the words and names of random map scripts |
 
 **Do not read the guides from start to end,** they are long and mostly about other things. Ask, in one call:
 
-    python3 <this folder>/tools/ask.py for                      the kinds of work: idea, scenario, shop, waves, hero, data, abilities, draw, shots, icons, balance, install, test, publish ...
+    python3 <this folder>/tools/ask.py for                      the kinds of work: idea, scenario, shop, waves, hero, data, abilities, draw, shots, icons, randommap, balance, install, test, publish ...
     python3 <this folder>/tools/ask.py for scenario shop        the rules and recipes for them, each part once, and the code to copy from
     python3 <this folder>/tools/ask.py find poison archer       every rule, recipe and piece of code with these words
     python3 <this folder>/tools/ask.py id castle                numbers of units, buildings, technologies, ground, sounds, constants
@@ -53,6 +54,7 @@ For an idea, describe in a few sentences what playing it would be like, which pa
 | a map with new rules: waves, heroes, shops, rounds | part 2 |
 | a change to a scenario they already have | part 3 |
 | other values, prices or abilities, new units, new nations for normal matches | part 4 |
+| a map that is new in every match, for the Random Map mode with all its settings | part 4a |
 | new pictures: units, buildings, effects, arrows, lasers, rockets, icons | part 5 |
 
 Plan for at most 400 units on the map in total, across all players.
@@ -102,6 +104,17 @@ It needs the game's own data file from the person's PC: `empires2_x2_p1.dat` in 
 
 build.py builds the mod, reads it back and lists every value that has changed. Read that list: it must hold what was asked for, in all nations, and nothing else. Upgrades are units of their own, so a change to the Knight (38) does not reach the Cavalier (283) and the Paladin (569). A build takes about 20 seconds. `python3 stage.py 74 4 70` makes a map on which the changed units and buildings can be seen at work.
 
+## 4a. A random map
+
+    python3 <this folder>/new.py "Name of the Map" ~/themap "Author" --map
+    cd ~/themap && pip install pillow && python3 make.py
+
+make.py looks the map through, then builds the mod folder, its zip and the little picture for the list of maps. Change map.rms in small steps and build after each one. `ask.py for randommap` has the rules. `python3 tools/rms_check.py --word base_size`, `--name forest` and `--include regicide` say what a word takes, what a thing is called and what a shared part of the game expects.
+
+The game never says that a map script is wrong. It skips what it does not understand and still makes a map, without the gold or the Town Center that the wrong line was meant to give. So nothing goes to the person while rms_check.py still names something to put right. What no check can tell is whether everything found room: ask the person to look at the smallest map with the most players, and say which game modes the map is made for. A map that has to work in every mode is built on the game's own shared parts (`ask.py for mapparts`). Rules of its own, changed values, ships and roads: `ask.py for maprules`.
+
+The starter map has passed its check, but nobody has seen it in the real game yet (December 2026). Say so, and ask for a first look early.
+
 ## 5. Pictures
 
 `ask.py for draw` has the rules. In short: art/things.py holds one function for each thing. Copy the nearest example, change it, and look at it before writing any file:
@@ -134,7 +147,7 @@ Offer to pass it on only when something big is done: a mod is finished or goes u
 
 It sends nothing. It prints the text and a link to a form on GitHub that is already filled in. Show the person the text and give them the link. They read it, change what they like and send it themselves, with their own GitHub account. Never send it for them. Afterwards write into the README what was passed on.
 
-It holds facts about the game and mistakes in this skill, one line each, with [game] for seen in the real game, [files] for read in its files, or [guess] in front. Nothing about the person, their mod, their files or this conversation.
+It holds facts about the game, mistakes in this skill and what would have made the work easier (a missing step, a tool that was not there), one line each, with [game] for seen in the real game, [files] for read in its files, or [guess] in front. Nothing about the person, their mod, their files or this conversation.
 
 ## What has worked well in mods made this way
 

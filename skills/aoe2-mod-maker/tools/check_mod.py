@@ -78,10 +78,26 @@ def check(path):
     ]
     if odd:
         bad.append('sources or leftovers: ' + ', '.join(odd[:8]))
+    title = re.sub(r'[\W_]', '', str(info.get('Title', ''))).lower()
+
+    def own(f):  # the name without the title of the mod at its start, because the title may hold such a word itself
+        name, k, n = os.path.basename(f), 0, 0
+        for c in name:
+            if c.isalnum():
+                if k == len(title) or c.lower() != title[k]:
+                    break
+                k += 1
+            n += 1
+        return name[n:] if k > 5 else name
+
     test = [
         f
         for f in F
-        if re.search(r'(?<![a-z])(test|stage|measure|probe|debug)(?![a-z])', re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', os.path.basename(f)), re.I)
+        if re.search(
+            r'(?<![a-z])(test|stage|measure|probe|debug)(?![a-z])',
+            re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', own(f)),
+            re.I,
+        )
         and f.endswith(('.aoe2scenario', '.rms', '.rms2'))
     ]
     if test:
@@ -96,6 +112,28 @@ def check(path):
         )
     said = set(re.findall(VERSION, about))
     texts = {f: load(x).decode('utf-8', 'replace') for f, x in F.items() if f.lower().endswith(TEXT) and size(x) < 8e6}
+    for f in sorted(x for x in F if x.lower().endswith(('.rms', '.rms2'))):  # random maps
+        name = os.path.basename(f)
+        if not f.startswith('resources/_common/random-map-scripts/'):
+            look.append(f'{name} does not lie in resources/_common/random-map-scripts, where the game looks for random maps')
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import rms_check, tempfile
+
+            with tempfile.TemporaryDirectory() as t:
+                q = os.path.join(t, 'map.rms')
+                open(q, 'wb').write(load(F[f]))
+                b, l, _ = rms_check.check(q, rms_check.load())
+            bad += [f'{name}' + (f' line {n}' if n else '') + f': {x}' for n, x in b[:8]] + ([f'{name}: {len(b) - 8} more of this kind, see tools/rms_check.py'] if len(b) > 8 else [])
+            look += [f'{name}' + (f' line {n}' if n else '') + f': {x}' for n, x in l[:8]] + ([f'{name}: {len(l) - 8} more to look at, see tools/rms_check.py'] if len(l) > 8 else [])
+            fine.append(f'{name}: looked through as a random map')
+        except (ImportError, SystemExit):
+            look.append(f'{name} was not looked through: tools/rms_check.py or ref/rms.json is missing')
+        for x in re.findall(r'^\s*#includeXS\s+"?([^"\r\n]+?)"?\s*$', texts.get(f, ''), re.M):
+            if 'resources/_common/xs/' + x.strip() not in F:
+                bad.append(f'{name} names the script {x.strip()}, which is not in resources/_common/xs of the mod')
+        if f.rsplit('.', 1)[0] + '.png' not in F:
+            look.append(f'{name} has no picture for the list of maps: a PNG of the same name beside it')
     maps = [f for f in F if f.endswith('.aoe2scenario')]
     if maps:
         try:

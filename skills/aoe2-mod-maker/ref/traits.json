@@ -1,0 +1,402 @@
+{
+"1001": {
+"name": "Organ Gun",
+"shots": 5,
+"spread": 0.6
+},
+"1003": {
+"name": "Elite Organ Gun",
+"shots": 6,
+"spread": 0.6
+},
+"1225": {
+"name": "Konnik",
+"next": [
+1252,
+0
+]
+},
+"1227": {
+"name": "Elite Konnik",
+"next": [
+1253,
+0
+]
+},
+"1231": {
+"atk2": {
+"3": 3.0
+},
+"name": "Kipchak",
+"shots": 3
+},
+"1233": {
+"atk2": {
+"3": 3.0
+},
+"name": "Elite Kipchak",
+"shots": 4
+},
+"1234": {
+"ignore": 1,
+"name": "Leitis"
+},
+"1236": {
+"ignore": 1,
+"name": "Elite Leitis"
+},
+"1655": {
+"charge": 20.0,
+"chargeR": 0.5,
+"name": "Coustillier"
+},
+"1657": {
+"charge": 25.0,
+"chargeR": 0.625,
+"name": "Elite Coustillier"
+},
+"1701": {
+"name": "Obuch",
+"strip": 1
+},
+"1703": {
+"name": "Elite Obuch",
+"strip": 1
+},
+"1704": {
+"atk2": {
+"11": 3.0,
+"17": 3.0,
+"3": 3.0
+},
+"cover": 1,
+"name": "Hussite Wagon",
+"shots": 6
+},
+"1706": {
+"atk2": {
+"11": 3.0,
+"17": 3.0,
+"3": 3.0
+},
+"cover": 1,
+"name": "Elite Hussite Wagon",
+"shots": 6
+},
+"1735": {
+"charge": 12.0,
+"chargeBlast": 0.75,
+"chargeR": 0.5,
+"name": "Urumi Swordsman"
+},
+"1737": {
+"charge": 15.0,
+"chargeBlast": 0.75,
+"chargeR": 0.75,
+"name": "Elite Urumi Swordsman"
+},
+"1747": {
+"line2": 1.0,
+"lineS": 0.5,
+"name": "Ghulam"
+},
+"1749": {
+"line2": 1.0,
+"lineS": 0.5,
+"name": "Elite Ghulam"
+},
+"1751": {
+"dodge": 5.0,
+"dodgeR": 0.25,
+"name": "Shrivamsha Rider"
+},
+"1753": {
+"dodge": 7.0,
+"dodgeR": 0.35,
+"name": "Elite Shrivamsha Rider"
+},
+"1790": {
+"aura": 1,
+"name": "Centurion"
+},
+"1792": {
+"aura": 2,
+"name": "Elite Centurion"
+},
+"1793": {
+"name": "Legionary",
+"sword": 1
+},
+"1800": {
+"ignore": 1,
+"name": "Composite Bowman"
+},
+"1802": {
+"ignore": 1,
+"name": "Elite Composite Bowman"
+},
+"1803": {
+"aura": 3,
+"name": "Monaspa"
+},
+"1805": {
+"aura": 3,
+"name": "Elite Monaspa"
+},
+"1813": {
+"knight": 1,
+"name": "Savar"
+},
+"1901": {
+"name": "Fire Lancer",
+"vol": 3,
+"vol1": {
+"17": 2.0,
+"3": 3.0
+},
+"volR": 30.03,
+"volRng": 4.0
+},
+"1903": {
+"name": "Elite Fire Lancer",
+"vol": 3,
+"vol1": {
+"17": 2.0,
+"3": 3.0
+},
+"volR": 30.03,
+"volRng": 5.0
+},
+"1904": {
+"name": "Rocket Cart",
+"shots": 8,
+"spread": 0.5
+},
+"1907": {
+"name": "Heavy Rocket Cart",
+"shots": 10,
+"spread": 0.5
+},
+"1908": {
+"block": 1.0,
+"blockR": 0.025,
+"name": "Iron Pagoda"
+},
+"1910": {
+"block": 1.0,
+"blockR": 0.0333,
+"name": "Elite Iron Pagoda"
+},
+"1911": {
+"friendly": 0.5,
+"name": "Grenadier"
+},
+"1920": {
+"bleed": 3,
+"bleedT": 3,
+"name": "Liao Dao"
+},
+"1922": {
+"bleed": 3,
+"bleedT": 3,
+"name": "Elite Liao Dao"
+},
+"1949": {
+"killAtk": 1,
+"killHp": 10,
+"name": "Tiger Cavalry"
+},
+"1951": {
+"killAtk": 1,
+"killHp": 10,
+"name": "Elite Tiger Cavalry"
+},
+"1952": {
+"name": "Xianbei Raider",
+"vol": 6,
+"vol1": {
+"1": 1.0,
+"27": 3.0,
+"3": 7.0,
+"39": -3.0
+},
+"vol2": {
+"1": 1.0,
+"27": 4.0,
+"3": 3.0,
+"39": -3.0
+},
+"volR": 30.03,
+"volRng": 0.0
+},
+"1959": {
+"name": "White Feather Guard",
+"slow": 0.15,
+"slowT": 10
+},
+"1961": {
+"name": "Elite White Feather Guard",
+"slow": 0.15,
+"slowT": 10
+},
+"1962": {
+"name": "War Chariot",
+"shots": 5
+},
+"1968": {
+"name": "Fire Archer",
+"short": 4,
+"shots": 3
+},
+"1970": {
+"name": "Elite Fire Archer",
+"short": 4,
+"shots": 3
+},
+"2562": {
+"medic": 1,
+"name": "Guecha Warrior"
+},
+"2564": {
+"medic": 1,
+"name": "Elite Guecha Warrior"
+},
+"2566": {
+"name": "Kona",
+"wound": 1
+},
+"2568": {
+"name": "Elite Kona",
+"wound": 1
+},
+"2569": {
+"name": "Bolas Rider",
+"slow": 0.15,
+"slowT": 10,
+"vol": 1,
+"vol1": {
+"17": 2.0,
+"3": 9.0,
+"30": 2.0,
+"39": -3.0,
+"8": 2.0
+},
+"volR": 30.03,
+"volRng": 0.0,
+"volSlow": 1
+},
+"2571": {
+"name": "Elite Bolas Rider",
+"slow": 0.15,
+"slowT": 10,
+"vol": 1,
+"vol1": {
+"17": 2.0,
+"3": 13.0,
+"30": 3.0,
+"39": -3.0,
+"8": 3.0
+},
+"volR": 30.03,
+"volRng": 0.0,
+"volSlow": 1
+},
+"2582": {
+"cone": 1,
+"line2": 1.0,
+"lineS": 1.0,
+"name": "Ibirapema Warrior"
+},
+"2584": {
+"cone": 1,
+"line2": 1.0,
+"lineS": 1.0,
+"name": "Elite Ibirapema Warrior"
+},
+"2586": {
+"name": "Temple Guard",
+"ramp": 0.2
+},
+"2587": {
+"name": "Elite Temple Guard",
+"ramp": 0.2
+},
+"2705": {
+"name": "Hearth Troop",
+"vol": 1,
+"vol1": {
+"15": 3.0,
+"3": 8.0
+},
+"volR": 14.9254,
+"volRng": 6.0
+},
+"2706": {
+"name": "Elite Hearth Troop",
+"vol": 1,
+"vol1": {
+"15": 4.0,
+"3": 11.0
+},
+"volR": 12.0482,
+"volRng": 6.0
+},
+"283": {
+"knight": 1,
+"name": "Cavalier"
+},
+"38": {
+"knight": 1,
+"name": "Knight"
+},
+"473": {
+"name": "Two-Handed Swordsman",
+"sword": 1
+},
+"559": {
+"atk2": {
+"3": 3.0
+},
+"name": "Elite Chu Ko Nu",
+"shots": 5
+},
+"567": {
+"name": "Champion",
+"sword": 1
+},
+"569": {
+"knight": 1,
+"name": "Paladin"
+},
+"692": {
+"name": "Berserk",
+"regen": 0.67
+},
+"694": {
+"name": "Elite Berserk",
+"regen": 0.67
+},
+"725": {
+"killAtk": 1,
+"name": "Jaguar Warrior"
+},
+"726": {
+"killAtk": 1,
+"name": "Elite Jaguar Warrior"
+},
+"73": {
+"atk2": {
+"3": 3.0
+},
+"name": "Chu Ko Nu",
+"shots": 3
+},
+"75": {
+"name": "Man-at-Arms",
+"sword": 1
+},
+"77": {
+"name": "Long Swordsman",
+"sword": 1
+}
+}

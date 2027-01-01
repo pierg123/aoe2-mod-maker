@@ -97,6 +97,7 @@ Search for units near a place once a second and spread many searches over the se
 
 One trigger, switched off for players, sets a variable at the start. With it the script makes all choices (`choice()` for the person as well), the match begins by itself, and `logw()` writes everything that counts: army, gold, losses and length of every fight. Start it, leave the PC alone, and read the record with `sim/readlog.py`. This is how the difference between simulator and game was found. Names of such maps end with _TEST and never get published.
 For a single question (does this ability work, how fast, how long) take tools/measure.py: a list of small scenes becomes a map that plays them and writes down health and pace of everybody once a second. Always put somebody without the new thing beside it. The numbers in 2.12 and 4.3 come from such maps.
+- [game] Hundreds of small battles at once: 36 places on one map of 280 tiles, squads made by xsCreateUnit and sent with an attack-move, the health that is left as five whole numbers for each battle in the record. 879 battles with 25,000 units took eleven minutes and corrected the simulator in one go. Compare first, then change the rules one at a time and keep what lowers the error.
 
 ### 2.12 Abilities by script [game]
 
@@ -121,9 +122,11 @@ Did not work by script: turning into another unit at some health (158), an extra
 
 ## 3. Balance
 
-1. **What is a unit worth?** `python3 tools/battle.py "10 Knight" "20 Spearman"` lets them fight 200 times with the real values of the game: attack and armor classes, reload, arrows that miss, bodies that block. Upgrades are written behind the name: `"10 Knight atk+4 hp+20"`. It knows no healing, no retreat, no hills. In 16 real battles the same code named the right winner 15 times.
+1. **What is a unit worth?** `python3 tools/battle.py "10 Knight" "20 Spearman"` lets them fight 200 times with the real values of the game: attack and armor classes, reload, arrows that miss, bodies that block. Upgrades are written behind the name: `"10 Knight atk+4 hp+20"`. It knows the special traits of the Unique Units (ref/traits.json; plain at the end leaves them out), but no healers, no retreat, no hills. Its rules for arrows, volleys, stones and wind-ups are fitted to 879 small battles fought in the real game: the same winner in 91 of 100, correlation 0.95.
 2. **Prices**: let everything fight everything for the same gold. Nothing should be off by more than a quarter, and nothing should beat all others.
 3. **Counters**: a counter should win clearly for the same price, not for half of it, or it decides everything.
+   **Many squads or nations** need four measurements, because each finds what the others miss. Worth: some thousand battles between mixed armies of random nations with the same gold, a regression says what one soldier is worth, and three or four rounds with the new prices settle it. Masses: armies that are mostly one squad; what wins too much there gets dearer. Whole matches: computers play each other, and a regression of how every battle ended on the gold in every squad shows what is off in real use (siege weapons were a tenth too dear, although the first measurement called them fair). Somebody in love with one squad: a player who buys it whenever he can, once for every nation; that finds upgrades that pay too well or too badly.
+   **Upgrades** that turn every squad of a kind into the next unit: a price of two and a half times what one squad gains makes them pay from the third squad on. Cap it at what 400 gold of squads gain (a tenth of a late army), or nobody can afford the upgrade of an expensive unit, of which a player has only two or three.
 4. **Whole matches**: the simulator plays with bots of different skill. Take 300 matches or more for a win rate. Aim: somebody who plays decently beats Easy nine times out of ten, Normal every second time, Hard now and then. Whether Normal really lies in the middle does not show in win rates: `python3 tools/levels.py` gives every game a random size of the waves and says at which size the player wins half of them, for each level.
 5. **Is there always something to decide?** Print gold, army and age for every round. If the best choice is always the same, change the prices.
 6. The real game decides. Compare the record of a real match with the simulator before changing numbers. Real defenders died two to three times as fast as ours in long fights.
@@ -178,7 +181,9 @@ A technology is an entry in f.techs (price, building, button, seconds, required 
 
 ### 4.6 Random maps [game]
 
-Start from one of the game's own scripts (resources/_common/drs/gamedata_x2/Arabia.rms), or victory modes and team placement stop working. Change the climate to one, add lands before `create_player_lands`, woods and fields before `<OBJECTS_GENERATION>`, roads with `create_connect_all_players_land` (cheap terrain_cost for the road itself). `{` and `}`, `if` and `endif`, `start_random` and `end_random` have to come in pairs. The file goes into resources/_common/random-map-scripts and appears under Map Style: Custom.
+Random maps have a guide of their own, maps.md: `python3 tools/ask.py for randommap`. A new map: `python3 new.py "Name of the Map" <folder> --map`, then `python3 make.py` there. `python3 tools/rms_check.py <file.rms>` reads a script as the game does and says what it would skip without a word.
+
+The maps of a data mod that have to work in every game mode: start from one of the game's own scripts (resources/_common/drs/gamedata_x2/Arabia.rms), or victory modes and team placement stop working. Change the climate to one, add lands before `create_player_lands`, woods and fields before `<OBJECTS_GENERATION>`, roads with `create_connect_all_players_land` (cheap terrain_cost for the road itself). The file goes into resources/_common/random-map-scripts and appears under Map Style: Custom.
 
 ### 4.7 Panels, icons, menus, loading picture [game]
 
@@ -193,4 +198,4 @@ A replay (.aoe2record) holds the commands, not the units. Two ways to look into 
 - Pictures: 1600 by 900, one idea each, what the player does in it, five words of text at most. Real screenshots beat drawings.
 - First line: what kind of game it is and for how many people. Then three things that make it different, how to start it, and the version.
 - Microsoft's notice has to be on the page. No names or pictures of other games.
-- Answer the question everybody asks: does everyone in the lobby need the mod? For a scenario mod the host sends the map, for a data mod everybody has to subscribe.
+- Answer the question everybody asks: does everyone in the lobby need the mod? For a scenario mod the host sends the map, for a data mod everybody has to subscribe. A scenario mod with pictures of its own is in between: the map arrives, the pictures do not, so whoever has not subscribed sees what the game itself has under those names.

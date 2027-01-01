@@ -2,6 +2,7 @@
 
 python3 new.py "Name of the Mod" <new folder> ["Author"]            a scenario mod: a map with rules of its own
 python3 new.py "Name of the Mod" <new folder> ["Author"] --data     a data mod: units, looks, prices, nations for normal matches. Brings the folder art/ for drawing
+python3 new.py "Name of the Map" <new folder> ["Author"] --map      a random map: land, woods and towns made anew for every match, with its picture and, if wanted, rules of its own
 """
 
 import datetime
@@ -11,7 +12,8 @@ import shutil
 import sys
 
 data = '--data' in sys.argv
-args = [a for a in sys.argv[1:] if a != '--data']
+rmap = '--map' in sys.argv
+args = [a for a in sys.argv[1:] if a not in ('--data', '--map')]
 if len(args) < 2:
     sys.exit(__doc__)
 name, folder = args[0], os.path.abspath(args[1])
@@ -35,7 +37,12 @@ icons.json
 materials.json
 '''
 leave = shutil.ignore_patterns('out', '__pycache__', '*.inc', 'play', 'lint.txt', 'starter.xs', 'units.csv')
-shutil.copytree(os.path.join(here, 'starter_data' if data else 'starter'), folder, ignore=leave)
+shutil.copytree(os.path.join(here, 'starter_map' if rmap else 'starter_data' if data else 'starter'), folder, ignore=leave)
+if rmap:  # the checker and what it knows go along, so that the map can be built anywhere
+    os.makedirs(os.path.join(folder, 'tools'))
+    os.makedirs(os.path.join(folder, 'ref'))
+    shutil.copy(os.path.join(here, 'tools', 'rms_check.py'), os.path.join(folder, 'tools'))
+    shutil.copy(os.path.join(here, 'ref', 'rms.json'), os.path.join(folder, 'ref'))
 if data:
     shutil.copytree(os.path.join(here, 'art'), os.path.join(folder, 'art'), ignore=leave)
     os.makedirs(os.path.join(folder, 'ref'))
@@ -62,17 +69,19 @@ def settings(text):
     return text
 
 
-text = change('change.py' if data else 'mod/data.py', settings)
+text = change('make.py' if rmap else 'change.py' if data else 'mod/data.py', settings)
 author = re.search(r"\bAUTHOR = '([^']*)'", text).group(1)
 today = datetime.date.today().strftime('%d %B %Y').lstrip('0')
 open(os.path.join(folder, '.gitignore'), 'w', encoding='utf-8').write(IGNORE)  # for those who want the mod on GitHub
-if not data:  # the notes lie in kit/, GitHub shows only what lies at the top
+if not data and not rmap:  # the notes lie in kit/, GitHub shows only what lies at the top
     front = (
         f'# {name}\n\nA mod for Age of Empires II: Definitive Edition by {author}. How to change, build and test it: [kit/README.md](kit/README.md)\n'
     )
     open(os.path.join(folder, 'README.md'), 'w', encoding='utf-8').write(front)
-change('README.md' if data else 'kit/README.md', lambda t: t.replace('{NAME}', name).replace('{AUTHOR}', author).replace('{DATE}', today))
-if data:
+change('README.md' if data or rmap else 'kit/README.md', lambda t: t.replace('{NAME}', name).replace('{AUTHOR}', author).replace('{DATE}', today))
+if rmap:
+    print('made', folder, '- next, in that folder: python3 make.py, then change map.rms. How a map is written: python3 tools/ask.py for randommap')
+elif data:
     print(
         'made',
         folder,

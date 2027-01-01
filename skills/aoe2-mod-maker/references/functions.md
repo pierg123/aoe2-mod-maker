@@ -2,7 +2,7 @@
 
 109 functions of the game's script language (XS), written down from the scripts of real mods. All of them have run in the game; those in part 10 only in a script that records matches. Values in [brackets] may be left out. The names of attributes, resources and colors with their numbers are in starter/ref/constants.xs.
 
-Not listed here does not mean it does not exist: the game knows about 290. The game's own folder resources/_common/xs holds Constants.xs (all constants) and xs.txt (the functions). mod/lint.sh checks every call against the game's list, names and types of the values included.
+Not listed here does not mean it does not exist: the game knows about 290. The game's own folder resources/_common/xs holds Constants.xs (all constants) and Effects.xs (the functions its technologies call, good examples of the makers' own style); its xs.txt holds nothing. mod/lint.sh checks every call against the game's list, names and types of the values included.
 
 ## 1. Arrays
 
@@ -120,3 +120,30 @@ A unit has a number of its own; the kind of unit has an object number (74 is a M
 ## 10. Used only for recording matches
 
 xsDisableSelf(), xsEnableRule(string rule), xsGetDiplomacy(int from, int to), xsGetGarrisonedInUnitId(int unit), xsGetMapWidth(), xsGetMapHeight(), xsGetMapID(), xsGetMapName(bool extension), xsGetMapTileAttribute(int x, int y, int attribute), xsGetNumPlayers(), xsGetPlayerNumberOfTechs(int player), xsGetTechAttribute(int player, int tech, int attribute, int index), xsGetTechName(int tech, int player, [bool internal]), xsGetUnitAttributeHeld(int unit, [int resource]), xsGetUnitCharge(int unit), xsIsObjectValid(int object, int player), xsOpenFile(string name), xsReadInt(), xsWriteString(string text), xsUnsyncIsSandboxMode().
+
+## 11. Used by the game's own scripts, not by us yet [files]
+
+Read in resources/_common/xs/Effects.xs and ailib of December 2026.
+
+| function | what the game does with it |
+|---|---|
+| float xsGetHandicapMultiplier(int player) | 1 without a handicap. The game multiplies health, work rate and carry capacity of whole classes by it and divides training times |
+| string xsGetString(int textNumber, bool localized) | the text behind a number of the game's texts, for a message |
+| int xsGetPlayerNumberOfObjects(int player) | how many kinds of units the data file has, to go through all of them: `for (id = 0; <= xsGetPlayerNumberOfObjects(p))`. A loop may so end with `<=` |
+| int xsGetVictoryType() | compared with cVictoryTypeConquest |
+| bool xsArrayResizeInt(int array, int size) | makes a list longer or shorter |
+| int xsGetGoal(int id), void xsSetGoal(int id, int value) | the goals of a computer player's own script, in ailib |
+
+## 12. Announced for the update after the public preview of November 2026 [reported]
+
+Not seen in a game yet. The first script that calls one shows whether a game has them; mod/lint.sh does not know them.
+
+| function | what the notes say |
+|---|---|
+| bool xsSetObjectName(int player, int object, string name) | a name for a kind of unit |
+| void xsCreateDecision(int id, int player, string text, string option1, string option2) | a panel that asks one player to choose between two answers |
+| int xsGetDecisionChoice(int id), bool xsClearDecision(int id) | read the answer, close the panel |
+| int xsGetNumUnitsOnTile(vector v), int xsGetUnitOnTile(vector v, int index), int xsGetUnitsOnTile(vector v, int array) | who stands on a tile |
+| int bitLogRsh(int value, int by) | shifts bits to the right and fills with zeros |
+
+Also announced: `ord()` and `chr()` know all letters, a script file may be included more than once, and the trigger effect Modify Attribute can choose its units with a script function of our own.
