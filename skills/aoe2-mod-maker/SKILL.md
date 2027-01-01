@@ -113,7 +113,7 @@ make.py looks the map through, then builds the mod folder, its zip and the littl
 
 The game never says that a map script is wrong. It skips what it does not understand and still makes a map, without the gold or the Town Center that the wrong line was meant to give. So nothing goes to the person while rms_check.py still names something to put right. What no check can tell is whether everything found room: ask the person to look at the smallest map with the most players, and say which game modes the map is made for. A map that has to work in every mode is built on the game's own shared parts (`ask.py for mapparts`). Rules of its own, changed values, ships and roads: `ask.py for maprules`.
 
-The starter map has passed its check, but nobody has seen it in the real game yet (December 2026). Say so, and ask for a first look early.
+The starter map has been played in the real game (December 2026, one person against three computer players on the smallest size): its picture in the list of maps, a full start for everybody, its rules and both switches. One line came after that test and has not been seen yet: with WALLED the towns stand nearer the middle, because a wall had run off the edge of the map. What you build on top has not been seen either, so ask for a first look early.
 
 ## 5. Pictures
 

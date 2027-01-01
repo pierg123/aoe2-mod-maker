@@ -21,10 +21,10 @@ How a map is written, what every player needs and what is still unproven: the gu
 
 1. Copy the folder `out/{NAME}` into `mods/local` of the game's folder for mods. The game finds a new mod only when it starts.
 2. Single Player, Skirmish, Map Style: Custom, pick the map. A data mod has to be chosen first if the map belongs to one.
-3. Look at the smallest map with the most players and at the largest: has everybody gold, stone, berries, sheep and boars, is nobody shut in, does no town stand in a wood? The cheat `marco` shows the whole map.
+3. Look at the smallest map with the most players and at the largest: has everybody gold, stone, berries, sheep and boars, is nobody shut in, does no town stand in a wood, is every wall whole? The cheats `marco` and `polo` show the whole map.
 4. After a change of map.rms: build, copy the .rms over the old one, and Restart in the running match makes a new map from it.
 
-Not seen in the real game yet (say so when you have): the picture in the list of maps, `main()` and the rule of rules.xs, the switch WALLED.
+Seen in the real game in December 2026, one person against three computer players on the smallest size: the picture in the list of maps, a full start for everybody, computer players that build and gather, `main()` and the rule of rules.xs, the switches RICH and WALLED. Not seen yet (say so when you have): the map with several people, NO_PONDS, Regicide and Death Match, and the line that WALLED adds to the player lands. It was added after that test, because a town near the edge had lost two sides of its wall.
 
 ## Saving
 

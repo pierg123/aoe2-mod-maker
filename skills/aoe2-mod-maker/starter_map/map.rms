@@ -44,6 +44,9 @@
 		base_size 12                  /* a square of 25 by 25 tiles around the Town Center is always his */
 		clumping_factor 15
 		border_fuzziness 20
+		if WALLED
+			circle_radius 32 0        /* the towns stand on a ring, this far from the middle in percent of the map's width. Nearer the edge a wall runs off the map */
+		endif
 	}
 
 <ELEVATION_GENERATION>
@@ -165,7 +168,8 @@
 	endif
 
 	if WALLED
-		create_object WALL            /* same nearest and farthest distance: a closed ring. The gates come by themselves */
+		create_object WALL            /* same nearest and farthest distance: a ring of stone wall. The gates come by themselves.
+		                                 A wood on the line leaves a gap there, and the edge of the map cuts the wall off */
 		{
 			set_place_for_every_player
 			min_distance_to_players 18
